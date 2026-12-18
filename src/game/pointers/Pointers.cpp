@@ -325,26 +325,6 @@ namespace YimMenu
 			FormatIntCaller2 = ptr.Sub(0x11).As<PVOID>();
 		});
 
-		constexpr auto shouldTargetEntityPatchPtrn = Pattern<"F6 80 A9 14 00 00 01">("ShouldNotTargetEntityPatch");
-		scanner.Add(shouldTargetEntityPatchPtrn, [this](PointerCalculator ptr) {
-			ShouldNotTargetEntityPatch = BytePatches::Add(ptr.Sub(0x53).As<void*>(), std::to_array<std::uint8_t>({0xB0, 0x00, 0xC3}));
-		});
-
-		constexpr auto getAssistedAimTypePatchPtrn = Pattern<"FF E0 48 8D 86">("GetAssistedAimTypePatch");
-		scanner.Add(getAssistedAimTypePatchPtrn, [this](PointerCalculator ptr) {
-			GetAssistedAimTypePatch = BytePatches::Add(ptr.Sub(0x15).As<void*>(), std::to_array<std::uint8_t>({0xBD, 0x01, 0x00, 0x00, 0x00}));
-		});
-
-		constexpr auto getLockOnPosPatchPtrn = Pattern<"0F 29 74 24 ? 48 89 D6 48 89 CF 48 8B 05">("GetLockOnPosPatch");
-		scanner.Add(getLockOnPosPatchPtrn, [this](PointerCalculator ptr) {
-			GetLockOnPosPatch = BytePatches::Add(ptr.Add(0x22).As<std::uint8_t*>(), 0xEB);
-		});
-
-		constexpr auto shouldAllowDriverLockOnPatchPtrn = Pattern<"75 ? 45 89 C7 49 89 CE">("ShouldAllowDriverLockOnPatch");
-		scanner.Add(shouldAllowDriverLockOnPatchPtrn, [this](PointerCalculator ptr) {
-			ShouldAllowDriverLockOnPatch = BytePatches::Add(ptr.Sub(0x2C).As<std::uint8_t*>(), std::to_array<std::uint8_t>({0xB0, 0x01, 0xC3}));
-		});
-
 		constexpr auto allowPausingInSessionPatchPtrn = Pattern<"80 88 ? ? ? ? ? EB ? E8">("AllowPausingInSessionPatch");
 		scanner.Add(allowPausingInSessionPatchPtrn, [this](PointerCalculator ptr) {
 			AllowPausingInSessionPatch = BytePatches::Add(ptr.Sub(0x1E).As<std::uint8_t*>(), 0xEB);
@@ -390,16 +370,6 @@ namespace YimMenu
 		scanner.Add(getDLCHashPtrn, [this](PointerCalculator ptr) {
 			DLCManager = ptr.Sub(4).Rip().As<void**>();
 			GetDLCHash = ptr.Add(3).Rip().As<PVOID>();
-		});
-
-		constexpr auto assistedAimShouldReleaseEntityPtrn = Pattern<"80 7F 28 04 75 6A">("AssistedAimShouldReleaseEntity");
-		scanner.Add(assistedAimShouldReleaseEntityPtrn, [this](PointerCalculator ptr) {
-			AssistedAimShouldReleaseEntity = ptr.Sub(0xF).As<PVOID>();
-		});
-
-		constexpr auto assistedAimFindNewTargetPtrn = Pattern<"0F 84 C9 00 00 00 48 89 CE 48 89 F9">("AssistedAimFindNewTarget");
-		scanner.Add(assistedAimFindNewTargetPtrn, [this](PointerCalculator ptr) {
-			AssistedAimFindNewTarget = ptr.Sub(0x33).As<Functions::AssistedAimFindNewTarget>();
 		});
 
 		constexpr auto anticheatInitializedHashPtrn = Pattern<"89 9E C8 00 00 00 48 8B 0D ? ? ? ? 48 85 C9 74 46">("AnticheatInitializedHash&GetAnticheatInitializedHash");

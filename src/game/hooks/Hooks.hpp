@@ -94,9 +94,4 @@ namespace YimMenu::Hooks
 	{
 		extern UINT GetRawInputData(HRAWINPUT hRawInput, UINT uiCommand, LPVOID pData, PUINT pcbSize, UINT cbSizeHeader);
 	}
-
-	namespace Misc
-	{
-		extern bool AssistedAimShouldReleaseEntity(__int64 a1);
-	}
 }

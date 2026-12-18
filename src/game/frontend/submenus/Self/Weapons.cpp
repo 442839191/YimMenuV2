@@ -213,7 +213,7 @@ namespace YimMenu::Submenus
 		auto weaponsGlobalsGroup = std::make_shared<Group>("全局", 12);
 		auto weaponsToolsGroup = std::make_shared<Group>("工具", 1);
 		auto weaponsAmmuNationGroup = std::make_shared<Group>("Ammu-Nation");
-		auto weaponsAimbotGroup = std::make_shared<Group>("自瞄", 1);
+		auto weaponsHitGroup = std::make_shared<Group>("命中辅助", 1);
 
 		weaponsGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("infiniteammo"_J));
 		weaponsGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("infiniteclip"_J));
@@ -239,17 +239,12 @@ namespace YimMenu::Submenus
 			RenderAmmuNationMenu();
 		}));
 
-		weaponsAimbotGroup->AddItem(std::make_shared<BoolCommandItem>("aimbot"_J));
-		weaponsAimbotGroup->AddItem(std::make_shared<BoolCommandItem>("forcehit"_J));
-		weaponsAimbotGroup->AddItem(std::make_shared<ConditionalItem>("aimbot"_J, std::make_shared<BoolCommandItem>("aimbotaimforhead"_J)));
-		weaponsAimbotGroup->AddItem(std::make_shared<ConditionalItem>("aimbot"_J, std::make_shared<BoolCommandItem>("aimbottargetdrivers"_J)));
-		weaponsAimbotGroup->AddItem(std::make_shared<ConditionalItem>("aimbot"_J, std::make_shared<BoolCommandItem>("aimbotreleasedeadped"_J)));
-		weaponsAimbotGroup->AddItem(std::make_shared<ConditionalItem>("aimbot"_J, std::make_shared<BoolCommandItem>("aimbotreleaseoccludedped"_J)));
+		weaponsHitGroup->AddItem(std::make_shared<BoolCommandItem>("forcehit"_J));
 
 		weapons->AddItem(weaponsGlobalsGroup);
 		weapons->AddItem(weaponsToolsGroup);
 		weapons->AddItem(weaponsAmmuNationGroup);
-		weapons->AddItem(weaponsAimbotGroup);
+		weapons->AddItem(weaponsHitGroup);
 		weapons->AddItem(RenderCustomWeaponsMenu());
 		return weapons;
 	}
