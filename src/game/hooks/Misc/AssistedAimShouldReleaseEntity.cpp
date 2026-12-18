@@ -10,7 +10,8 @@ namespace YimMenu::Hooks
 	static BoolCommand _AimbotReleaseDeadPed{"aimbotreleasedeadped", "释放死亡目标", "目标死亡后自动解除锁定"};
 	static BoolCommand _AimbotReleaseOccludedPed{"aimbotreleaseoccludedped", "释放不可见目标", "目标被墙体或建筑遮挡时自动解除锁定", true};
 
-	static bool _QueryFaultLogged{};
+	static bool _DeadQueryUnusable{};
+	static bool _OccludedQueryUnusable{};
 
 	// the logger statement needs a destructor, which SEH functions cannot host; keep it in a callee that is never inlined
 	__attribute__((noinline)) static void LogQueryFault(const char* message)
@@ -28,21 +29,31 @@ namespace YimMenu::Hooks
 			bool occluded{};
 
 			// we are on the game's own aim stack here, so a faulting query must not unwind into its caller
-			__try
+			if (!_DeadQueryUnusable)
 			{
-				Ped ped(entity);
-				is_dead = ped.IsDead();
-				occluded = !is_dead && _AimbotReleaseOccludedPed.GetState() && ped.IsOccluded();
-			}
-			__except (EXCEPTION_EXECUTE_HANDLER)
-			{
-				if (!_QueryFaultLogged)
+				__try
 				{
-					_QueryFaultLogged = true;
-					LogQueryFault("自瞄释放回调查询实体状态时触发异常，已停用死亡与遮挡自动释放");
+					is_dead = Ped(entity).IsDead();
 				}
-				is_dead = false;
-				occluded = false;
+				__except (EXCEPTION_EXECUTE_HANDLER)
+				{
+					// latched because this callback runs every aim frame; a repeated SEH dispatch costs more than the feature
+					_DeadQueryUnusable = true;
+					LogQueryFault("自瞄释放回调查询死亡状态时触发异常，已停用释放死亡目标");
+				}
+			}
+
+			if (!is_dead && !_OccludedQueryUnusable && _AimbotReleaseOccludedPed.GetState())
+			{
+				__try
+				{
+					occluded = Ped(entity).IsOccluded();
+				}
+				__except (EXCEPTION_EXECUTE_HANDLER)
+				{
+					_OccludedQueryUnusable = true;
+					LogQueryFault("自瞄释放回调查询遮挡状态时触发异常，已停用释放不可见目标");
+				}
 			}
 
 			if (occluded)
