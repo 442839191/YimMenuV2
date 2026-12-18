@@ -82,6 +82,7 @@ namespace YimMenu
 	static ImVec4 Red = ImVec4(0.69f, 0.29f, 0.29f, 1.f);
 	static ImVec4 Blue = ImVec4(0.36f, 0.71f, 0.89f, 1.f);
 	static ImVec4 White = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+	static ImVec4 VisibleYellow = ImVec4(0.95f, 0.9f, 0.2f, 1.f);
 
 	// We want worldToScreen to return a bool since it will write {0.f, 0.f} to the screen vector if the entity is off-screen, messing up our draws
 	static auto worldToScreen = [](rage::fvector3 coords) -> std::optional<ImVec2> {
@@ -93,25 +94,65 @@ namespace YimMenu
 		return ImVec2{screen_x * (*Pointers.ScreenResX), screen_y * (*Pointers.ScreenResY)};
 	};
 
-	void DrawSkeleton(Ped ped, ImDrawList* drawList, ImColor color)
+	// IS_ENTITY_OCCLUDED is all-or-nothing for the whole model, so limb visibility needs a probe
+	static bool IsPositionVisible(rage::fvector3 worldPos, int ignoreEntity, int selfHandle)
+	{
+		auto cam = CAMERA::GET_GAMEPLAY_CAM_COORD();
+		const auto probe = SHAPETEST::START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE(cam.x,
+		    cam.y,
+		    cam.z,
+		    worldPos.x,
+		    worldPos.y,
+		    worldPos.z,
+		    -1,
+		    ignoreEntity,
+		    7);
+
+		BOOL did_hit{FALSE};
+		Vector3 hit_position{};
+		Vector3 surface_normal{};
+		int hit_entity{};
+		const int result = SHAPETEST::GET_SHAPE_TEST_RESULT(probe, &did_hit, &hit_position, &surface_normal, &hit_entity);
+
+		// our own body is behind the camera in third person and can end up on the ray
+		return !(result == 2 && did_hit == TRUE && hit_entity && hit_entity != selfHandle);
+	}
+
+	void DrawSkeleton(Ped ped, ImDrawList* drawList, ImColor color, bool highlight_visible)
 	{
 		if (!ped.IsValid())
 			return;
 
+		// joints are shared by several bones, so resolve each position once instead of once per line
+		const ImU32 hidden_color = color;
+		const ImU32 visible_color = highlight_visible ? ImGui::ColorConvertFloat4ToU32(VisibleYellow) : hidden_color;
+		const int self_handle = highlight_visible ? Self::GetPed().GetHandle() : 0;
+		std::map<int, std::pair<std::optional<ImVec2>, bool>> joints;
+		auto joint = [&](int bone) -> std::pair<std::optional<ImVec2>, bool> {
+			if (auto it = joints.find(bone); it != joints.end())
+				return it->second;
+
+			auto world = ped.GetBonePosition(bone);
+			auto screen = worldToScreen(world);
+			bool visible = !highlight_visible || (screen && IsPositionVisible(world, ped.GetHandle(), self_handle));
+
+			return joints[bone] = {screen, visible};
+		};
+
 		// Lambdas are great; use them so we don't have to individually edit parameters for every call to AddLine
 		auto drawBoneLine = [&](int boneA, int boneB) {
-			auto screenA = worldToScreen(ped.GetBonePosition(boneA));
-			auto screenB = worldToScreen(ped.GetBonePosition(boneB));
+			auto [screenA, visibleA] = joint(boneA);
+			auto [screenB, visibleB] = joint(boneB);
 
 			if (!screenA || !screenB)
 				return;
 
-			drawList->AddLine(*screenA, *screenB, color, 1.0f);
+			drawList->AddLine(*screenA, *screenB, visibleA && visibleB ? visible_color : hidden_color, 1.0f);
 		};
 
 		// What's the point of drawing a skeleton if we don't draw the most important bone?
-		auto headScreen = worldToScreen(ped.GetBonePosition(headBone));
-		auto neckScreen = worldToScreen(ped.GetBonePosition(neckBone));
+		auto [headScreen, headVisible] = joint(headBone);
+		auto [neckScreen, neckVisible] = joint(neckBone);
 
 		// We don't want the radius of the head circle to be static (too big at long range or too small close up), so let's scale it based on the length of the head to neck vector
 		if (headScreen && neckScreen)
@@ -121,7 +162,7 @@ namespace YimMenu
 			float neckToHeadLength = std::sqrt(dx * dx + dy * dy);
 			float radius = neckToHeadLength * 0.25f;
 
-			drawList->AddCircle(*headScreen, radius, color, 12, 1.5f);
+			drawList->AddCircle(*headScreen, radius, headVisible && neckVisible ? visible_color : hidden_color, 12, 1.5f);
 		}
 
 		drawBoneLine(headBone, neckBone);
@@ -177,15 +218,14 @@ namespace YimMenu
 		{
 			if (distanceToPlayer < 250.f)
 			{
-				DrawSkeleton(plyr.GetPed(), drawList, ImGui::ColorConvertFloat4ToU32(Features::_SkeletonColorPlayers.GetState()));
+				DrawSkeleton(plyr.GetPed(), drawList, ImGui::ColorConvertFloat4ToU32(Features::_SkeletonColorPlayers.GetState()), false);
 			}
 		}
 	}
 
 	static void DrawPed(Ped ped, ImDrawList* drawList)
 	{
-		// occlusion is evaluated against the rendering camera, so peds hidden behind cover are skipped entirely
-		if (!ped.IsValid() || ped.IsPlayer() || ped == Self::GetPlayer().GetPed() || !worldToScreen(ped.GetBonePosition(torsoBone)) || ped.IsOccluded() || (ped.IsDead() && !Features::_ESPDrawDeadPeds.GetState()))
+		if (!ped.IsValid() || ped.IsPlayer() || ped == Self::GetPlayer().GetPed() || !worldToScreen(ped.GetBonePosition(torsoBone)) || (ped.IsDead() && !Features::_ESPDrawDeadPeds.GetState()))
 			return;
 
 		float distanceToPed = 0.0f;
@@ -246,7 +286,7 @@ namespace YimMenu
 		{
 			if (distanceToPed < 250.f)
 			{
-				DrawSkeleton(ped, drawList, Features::_SkeletonColorPeds.GetState());
+				DrawSkeleton(ped, drawList, Features::_SkeletonColorPeds.GetState(), true);
 			}
 		}
 	}
