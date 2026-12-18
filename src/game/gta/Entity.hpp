@@ -152,6 +152,7 @@ namespace YimMenu
 
 		// visibility
 		bool IsVisible();
+		bool IsOccluded();
 		void SetVisible(bool status);
 		int GetAlpha();
 		void SetAlpha(int alpha);

@@ -462,6 +462,12 @@ namespace YimMenu
 		return ENTITY::IS_ENTITY_VISIBLE(GetHandle());
 	}
 
+	bool Entity::IsOccluded()
+	{
+		ENTITY_ASSERT_VALID();
+		return ENTITY::IS_ENTITY_OCCLUDED(GetHandle());
+	}
+
 	void Entity::SetVisible(bool status)
 	{
 		ENTITY_ASSERT_VALID();
