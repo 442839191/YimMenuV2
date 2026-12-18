@@ -19,7 +19,7 @@ namespace
 		return group != "GROUP_MELEE"_J && group != "GROUP_THROWN"_J && group != "GROUP_UNARMED"_J;
 	}
 
-	bool IsNonPlayerPed(Entity entity)
+	bool IsNonPlayerPed(::Entity entity)
 	{
 		if (!entity || ENTITY::GET_ENTITY_TYPE(entity) != 1)
 			return false;
@@ -28,7 +28,7 @@ namespace
 		return !PED::IS_PED_A_PLAYER(entity);
 	}
 
-	int FindCrosshairPed(Player player)
+	int FindCrosshairPed(::Player player)
 	{
 		int target{};
 		if (PLAYER::GET_ENTITY_PLAYER_IS_FREE_AIMING_AT(player, &target) && IsNonPlayerPed(target) && !ENTITY::IS_ENTITY_OCCLUDED(target))
