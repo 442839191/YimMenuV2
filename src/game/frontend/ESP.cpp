@@ -95,24 +95,48 @@ namespace YimMenu
 	};
 
 	// IS_ENTITY_OCCLUDED is all-or-nothing for the whole model, so limb visibility needs a probe
+	static bool g_ProbeUnusable{};
+	static bool g_DrawFaultLogged{};
+
+	// the logger statement needs a destructor, which SEH functions cannot host; keep it in a callee that is never inlined
+	__attribute__((noinline)) static void LogGuardedFault(const char* message)
+	{
+		LOG(WARNING) << message;
+	}
+
 	static bool IsPositionVisible(rage::fvector3 worldPos, int ignoreEntity, int selfHandle)
 	{
-		auto cam = CAMERA::GET_GAMEPLAY_CAM_COORD();
-		const auto probe = SHAPETEST::START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE(cam.x,
-		    cam.y,
-		    cam.z,
-		    worldPos.x,
-		    worldPos.y,
-		    worldPos.z,
-		    -1,
-		    ignoreEntity,
-		    7);
+		// once a probe has faulted we stop probing: the shape test pool is owned by the script thread
+		if (g_ProbeUnusable)
+			return false;
 
 		BOOL did_hit{FALSE};
 		Vector3 hit_position{};
 		Vector3 surface_normal{};
 		int hit_entity{};
-		const int result = SHAPETEST::GET_SHAPE_TEST_RESULT(probe, &did_hit, &hit_position, &surface_normal, &hit_entity);
+		int result{};
+
+		__try
+		{
+			auto cam = CAMERA::GET_GAMEPLAY_CAM_COORD();
+			const auto probe = SHAPETEST::START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE(cam.x,
+			    cam.y,
+			    cam.z,
+			    worldPos.x,
+			    worldPos.y,
+			    worldPos.z,
+			    -1,
+			    ignoreEntity,
+			    7);
+
+			result = SHAPETEST::GET_SHAPE_TEST_RESULT(probe, &did_hit, &hit_position, &surface_normal, &hit_entity);
+		}
+		__except (EXCEPTION_EXECUTE_HANDLER)
+		{
+			g_ProbeUnusable = true;
+			LogGuardedFault("ESP 可见性探测在此线程触发异常，已停用骨骼着色（保留原色绘制）");
+			return false;
+		}
 
 		// our own body is behind the camera in third person and can end up on the ray
 		return !(result == 2 && did_hit == TRUE && hit_entity && hit_entity != selfHandle);
@@ -406,6 +430,11 @@ namespace YimMenu
 			}
 			__except (EXCEPTION_EXECUTE_HANDLER)
 			{
+				if (!g_DrawFaultLogged)
+				{
+					g_DrawFaultLogged = true;
+					LogGuardedFault("ESP 绘制过程中出现过异常，本帧剩余内容未绘制");
+				}
 			}
 		}
 
