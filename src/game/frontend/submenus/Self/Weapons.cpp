@@ -240,6 +240,7 @@ namespace YimMenu::Submenus
 		}));
 
 		weaponsHitGroup->AddItem(std::make_shared<BoolCommandItem>("forcehit"_J));
+		weaponsHitGroup->AddItem(std::make_shared<ConditionalItem>("forcehit"_J, std::make_shared<FloatCommandItem>("forcehitaimangle"_J)));
 
 		weapons->AddItem(weaponsGlobalsGroup);
 		weapons->AddItem(weaponsToolsGroup);

@@ -1,3 +1,4 @@
+#include "core/commands/FloatCommand.hpp"
 #include "core/commands/LoopedCommand.hpp"
 #include "core/util/Joaat.hpp"
 #include "core/util/Math.hpp"
@@ -5,7 +6,6 @@
 #include "game/frontend/GUI.hpp"
 #include "game/gta/Natives.hpp"
 #include "game/gta/Pools.hpp"
-#include "game/pointers/Pointers.hpp"
 
 namespace YimMenu::Features
 {
@@ -15,7 +15,9 @@ namespace
 	constexpr int torsoBone = 23553; // SKEL_Spine3, fallback for peds without a usable head bone
 	constexpr float minimumRange = 1.5f;
 	constexpr float rayLength = 2000.f;
-	constexpr float crosshairRadiusPx = 60.f;
+
+	// measured from the camera axis, so it stays the crosshair at any resolution, aspect ratio or zoom
+	static FloatCommand _ForceHitAimAngle{"forcehitaimangle", "命中夹角", "以准星视线为轴，落在此夹角（度）内且最靠近视线的 NPC 会被补弹", 1.0f, 30.0f, 6.0f};
 
 	bool IsUsableWeapon(Hash weaponHash)
 	{
@@ -41,15 +43,16 @@ namespace
 		return 0;
 	}
 
-	// the reticle test above only reports a ped once the crosshair is almost exactly on it, so also take whoever is nearest the screen centre
+	// the reticle test above only reports a ped once the crosshair is almost exactly on it, so also take whoever sits closest to the line the camera is looking along
 	int FindCrosshairPed()
 	{
 		if (!GetPedPool())
 			return 0;
 
-		const float screen_x = static_cast<float>(*Pointers.ScreenResX);
-		const float screen_y = static_cast<float>(*Pointers.ScreenResY);
-		float best_squared = crosshairRadiusPx * crosshairRadiusPx;
+		const auto camera_position = CAMERA::GET_GAMEPLAY_CAM_COORD();
+		const auto forward = Math::RotationToDirection(CAMERA::GET_GAMEPLAY_CAM_ROT(0));
+		// larger cosine == smaller angle, so the limit doubles as the starting best and the winner is whoever is nearest the axis
+		float best_cosine = std::cos(Math::DegToRad(_ForceHitAimAngle.GetState()));
 		int best{};
 
 		for (Ped ped : Pools::GetPeds())
@@ -57,19 +60,21 @@ namespace
 			if (!ped || ped.IsPlayer() || ped.IsDead())
 				continue;
 
-			const auto world = ped.GetBonePosition(torsoBone);
-			float normalized_x{};
-			float normalized_y{};
-			if (!GRAPHICS::GET_SCREEN_COORD_FROM_WORLD_COORD(world.x, world.y, world.z, &normalized_x, &normalized_y))
+			const auto chest = ped.GetBonePosition(torsoBone);
+			if (std::fabs(chest.x) + std::fabs(chest.y) + std::fabs(chest.z) < 1.f)
+				continue; // a ped without that bone answers with the world origin
+
+			const auto to_ped = chest - camera_position;
+			const auto length_squared = to_ped.x * to_ped.x + to_ped.y * to_ped.y + to_ped.z * to_ped.z;
+			if (length_squared < 1.f)
 				continue;
 
-			const float offset_x = normalized_x * screen_x - screen_x * 0.5f;
-			const float offset_y = normalized_y * screen_y - screen_y * 0.5f;
-			const float squared = offset_x * offset_x + offset_y * offset_y;
-			if (squared >= best_squared)
+			const float inv_length = 1.f / std::sqrt(length_squared);
+			const float cosine = (to_ped.x * forward.x + to_ped.y * forward.y + to_ped.z * forward.z) * inv_length;
+			if (cosine <= best_cosine)
 				continue;
 
-			best_squared = squared;
+			best_cosine = cosine;
 			best = ped.GetHandle();
 		}
 
@@ -194,5 +199,5 @@ namespace
 		}
 	};
 
-	static ForceHit _ForceHit{"forcehit", "强制命中", "开火时向准星 60 像素内最近的 NPC 头部补一发"};
+	static ForceHit _ForceHit{"forcehit", "强制命中", "开火时向准星视线最近的 NPC 头部补一发"};
 }
