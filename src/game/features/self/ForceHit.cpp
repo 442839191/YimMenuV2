@@ -4,14 +4,18 @@
 #include "game/backend/Self.hpp"
 #include "game/frontend/GUI.hpp"
 #include "game/gta/Natives.hpp"
+#include "game/gta/Pools.hpp"
+#include "game/pointers/Pointers.hpp"
 
 namespace YimMenu::Features
 {
 namespace
 {
-	constexpr int torsoBone = 23553; // SKEL_Spine3, roughly the center of mass for aiming
+	constexpr int headBone = 37193; // SKEL_Head, the same bone the ESP head circle is drawn on
+	constexpr int torsoBone = 23553; // SKEL_Spine3, fallback for peds without a usable head bone
 	constexpr float minimumRange = 1.5f;
 	constexpr float rayLength = 2000.f;
+	constexpr float crosshairRadiusPx = 60.f;
 
 	bool IsUsableWeapon(Hash weaponHash)
 	{
@@ -28,12 +32,52 @@ namespace
 		return !PED::IS_PED_A_PLAYER(entity);
 	}
 
-	int FindCrosshairPed(::Player player)
+	int FindFreeAimPed(::Player player)
 	{
 		int target{};
-		if (PLAYER::GET_ENTITY_PLAYER_IS_FREE_AIMING_AT(player, &target) && IsNonPlayerPed(target) && !ENTITY::IS_ENTITY_OCCLUDED(target))
+		if (PLAYER::GET_ENTITY_PLAYER_IS_FREE_AIMING_AT(player, &target) && IsNonPlayerPed(target))
 			return target;
 
+		return 0;
+	}
+
+	// the reticle test above only reports a ped once the crosshair is almost exactly on it, so also take whoever is nearest the screen centre
+	int FindCrosshairPed()
+	{
+		if (!GetPedPool())
+			return 0;
+
+		const float screen_x = static_cast<float>(*Pointers.ScreenResX);
+		const float screen_y = static_cast<float>(*Pointers.ScreenResY);
+		float best_squared = crosshairRadiusPx * crosshairRadiusPx;
+		int best{};
+
+		for (Ped ped : Pools::GetPeds())
+		{
+			if (!ped || ped.IsPlayer() || ped.IsDead())
+				continue;
+
+			const auto world = ped.GetBonePosition(torsoBone);
+			float normalized_x{};
+			float normalized_y{};
+			if (!GRAPHICS::GET_SCREEN_COORD_FROM_WORLD_COORD(world.x, world.y, world.z, &normalized_x, &normalized_y))
+				continue;
+
+			const float offset_x = normalized_x * screen_x - screen_x * 0.5f;
+			const float offset_y = normalized_y * screen_y - screen_y * 0.5f;
+			const float squared = offset_x * offset_x + offset_y * offset_y;
+			if (squared >= best_squared)
+				continue;
+
+			best_squared = squared;
+			best = ped.GetHandle();
+		}
+
+		return best;
+	}
+
+	int FindRayPed()
+	{
 		auto camera_direction = Math::RotationToDirection(CAMERA::GET_GAMEPLAY_CAM_ROT(0));
 		auto camera_position = CAMERA::GET_GAMEPLAY_CAM_COORD() + camera_direction;
 		Vector3 end = camera_position + camera_direction * rayLength;
@@ -54,11 +98,13 @@ namespace
 		int hit_entity{};
 		SHAPETEST::GET_SHAPE_TEST_RESULT(probe, &did_hit, &hit_position, &surface_normal, &hit_entity);
 
-		if (!did_hit || !IsNonPlayerPed(hit_entity) || ENTITY::IS_ENTITY_OCCLUDED(hit_entity))
+		if (!did_hit || !IsNonPlayerPed(hit_entity))
 			return 0;
 
 		return hit_entity;
 	}
+
+	bool s_InjectedLogged{};
 }
 
 	class ForceHit : public LoopedCommand
@@ -90,13 +136,26 @@ namespace
 			if (now - m_LastInjectionTime < cadence)
 				return;
 
-			const auto target = FindCrosshairPed(Self::GetPlayer().GetId());
-			if (!target)
+			const auto target = [&] {
+				if (auto free_aim = FindFreeAimPed(Self::GetPlayer().GetId()))
+					return free_aim;
+				if (auto crosshair = FindCrosshairPed())
+					return crosshair;
+				return FindRayPed();
+			}();
+			if (!target || ENTITY::IS_ENTITY_OCCLUDED(target))
 				return;
 
-			const auto target_position = PED::GET_PED_BONE_COORDS(target, torsoBone, 0.f, 0.f, 0.f);
-			if (MISC::GET_DISTANCE_BETWEEN_COORDS(target_position.x, target_position.y, target_position.z,
-			        ped.GetPosition().x, ped.GetPosition().y, ped.GetPosition().z, true) < minimumRange)
+			// peds without that bone answer with the world origin, so sanity check it against the spine instead of trusting the result
+			const auto head_position = PED::GET_PED_BONE_COORDS(target, headBone, 0.f, 0.f, 0.f);
+			const auto torso_position = PED::GET_PED_BONE_COORDS(target, torsoBone, 0.f, 0.f, 0.f);
+			const bool aimed_at_head = MISC::GET_DISTANCE_BETWEEN_COORDS(head_position.x, head_position.y, head_position.z,
+			                                   torso_position.x, torso_position.y, torso_position.z, true) < 1.5f;
+			const auto target_position = aimed_at_head ? head_position : torso_position;
+
+			const auto distance = MISC::GET_DISTANCE_BETWEEN_COORDS(target_position.x, target_position.y, target_position.z,
+			        ped.GetPosition().x, ped.GetPosition().y, ped.GetPosition().z, true);
+			if (distance < minimumRange)
 				return;
 
 			const auto weapon_entity = WEAPON::GET_CURRENT_PED_WEAPON_ENTITY_INDEX(ped.GetHandle(), 0);
@@ -126,8 +185,14 @@ namespace
 			        -1.0,
 			        weapon_entity,
 			        0);
+
+			if (!s_InjectedLogged)
+			{
+				s_InjectedLogged = true;
+				LOGF(INFO, "强制命中已生效：武器 0x{:08X}，距离 {:.0f}m，命中点 {}", weapon_hash, distance, aimed_at_head ? "头部" : "躯干");
+			}
 		}
 	};
 
-	static ForceHit _ForceHit{"forcehit", "强制命中", "准星指向 NPC 时开火必定命中"};
+	static ForceHit _ForceHit{"forcehit", "强制命中", "开火时向准星 60 像素内最近的 NPC 头部补一发"};
 }

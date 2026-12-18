@@ -6,29 +6,43 @@ namespace YimMenu::Hooks
 {
 	void Anticheat::GameSkeletonUpdate(rage::gameSkeleton* skeleton, int type)
 	{
-		for (auto mode = skeleton->m_UpdateModes; mode; mode = mode->m_Next)
+		// Run() can retire the node it was called on, so every link has to be read before it runs
+		for (auto mode = skeleton->m_UpdateModes; mode;)
 		{
-			if (mode->m_Type != type)
-				continue;
+			auto next_mode = mode->m_Next;
 
-			for (auto group = mode->m_Head; group; group = group->m_Next)
+			if (mode->m_Type == type)
 			{
-				if (group->m_Hash != "Common Main"_J)
+				for (auto group = mode->m_Head; group;)
 				{
-					group->Run();
-					continue;
+					auto next_group = group->m_Next;
+
+					if (group->m_Hash != "Common Main"_J)
+					{
+						group->Run();
+					}
+					else
+					{
+						for (auto item = static_cast<rage::gameSkeletonUpdateGroup*>(group)->m_Head; item;)
+						{
+							auto next_item = item->m_Next;
+
+							if (item->m_Hash != 0xA0F39FB6 && item->m_Hash != "TamperActions"_J)
+							{
+								item->Run();
+							}
+
+							item = next_item;
+						}
+					}
+
+					group = next_group;
 				}
 
-				for (auto item = static_cast<rage::gameSkeletonUpdateGroup*>(group)->m_Head; item; item = item->m_Next)
-				{
-					if (item->m_Hash != 0xA0F39FB6 && item->m_Hash != "TamperActions"_J)
-					{
-						item->Run();
-					}
-				}
+				break;
 			}
 
-			break;
+			mode = next_mode;
 		}
 	}
 }
