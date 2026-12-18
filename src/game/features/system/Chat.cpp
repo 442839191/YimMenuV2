@@ -57,7 +57,7 @@ namespace YimMenu::Features
 					return;
 
 				char buffer[256]{};
-				if (ShowTextBox("Enter Message", buffer, sizeof(buffer)))
+				if (ShowTextBox("输入消息", buffer, sizeof(buffer)))
 				{
 					// well, chat is pretty much dead anyway so hardcoded GUIDs should be fine
 					// {A88961C7-B4C8-4A16-A648-AC2D8C9300DB}
@@ -94,6 +94,6 @@ namespace YimMenu::Features
 		}
 	};
 
-	static Chat _Chat{"chathelper", "Chat", "Use this to open the chat"};
-	static ClearChat _ClearChat{"clearchat", "Clear Chat", "Use this to clear the chat"};
+	static Chat _Chat{"chathelper", "聊天", "用此打开聊天"};
+	static ClearChat _ClearChat{"clearchat", "清空聊天", "用此清空聊天"};
 }

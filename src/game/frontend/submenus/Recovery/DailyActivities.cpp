@@ -4,24 +4,24 @@ namespace YimMenu::Submenus
 {
 	std::shared_ptr<Category> BuildDailyActivitiesMenu()
 	{
-		auto dailyActivities = std::make_shared<Category>("Daily Activities");
+		auto dailyActivities = std::make_shared<Category>("每日活动");
 
-		auto challengesTab       = std::make_shared<CollapsingHeaderItem>("Challenges");
-		auto hiddenCacheTab      = std::make_shared<CollapsingHeaderItem>("Hidden Caches");
-		auto treasureChestTab    = std::make_shared<CollapsingHeaderItem>("Treasure Chests");
-		auto shipwreckedTab      = std::make_shared<CollapsingHeaderItem>("Shipwreck");
-		auto buriedStashTab      = std::make_shared<CollapsingHeaderItem>("Buried Stashes");
-		auto skydiveTab          = std::make_shared<CollapsingHeaderItem>("Junk Energy Skydives");
-		auto timeTrialsTab       = std::make_shared<CollapsingHeaderItem>("Time Trials");
-		auto exoticExportsTab    = std::make_shared<CollapsingHeaderItem>("Exotic Exports");
-		auto deadDropTab         = std::make_shared<CollapsingHeaderItem>("G's Cache");
-		auto stashHouseTab       = std::make_shared<CollapsingHeaderItem>("Stash House");
-		auto streetDealerTab     = std::make_shared<CollapsingHeaderItem>("Street Dealers");
-		auto lsTagsTab           = std::make_shared<CollapsingHeaderItem>("LS Tags");
-		auto madrazoHitsTab      = std::make_shared<CollapsingHeaderItem>("Madrazo Hits");
-		auto wildlifePhotography = std::make_shared<CollapsingHeaderItem>("Shoot Animals Photography");
+		auto challengesTab       = std::make_shared<CollapsingHeaderItem>("挑战");
+		auto hiddenCacheTab      = std::make_shared<CollapsingHeaderItem>("隐藏藏匿物");
+		auto treasureChestTab    = std::make_shared<CollapsingHeaderItem>("宝箱");
+		auto shipwreckedTab      = std::make_shared<CollapsingHeaderItem>("沉船");
+		auto buriedStashTab      = std::make_shared<CollapsingHeaderItem>("埋藏物");
+		auto skydiveTab          = std::make_shared<CollapsingHeaderItem>("Junk Energy 跳伞");
+		auto timeTrialsTab       = std::make_shared<CollapsingHeaderItem>("时间挑战赛");
+		auto exoticExportsTab    = std::make_shared<CollapsingHeaderItem>("奇特出口");
+		auto deadDropTab         = std::make_shared<CollapsingHeaderItem>("G 的藏匿物");
+		auto stashHouseTab       = std::make_shared<CollapsingHeaderItem>("藏匿屋");
+		auto streetDealerTab     = std::make_shared<CollapsingHeaderItem>("Street Dealer");
+		auto lsTagsTab           = std::make_shared<CollapsingHeaderItem>("LS 标签");
+		auto madrazoHitsTab      = std::make_shared<CollapsingHeaderItem>("Madrazo 悬赏");
+		auto wildlifePhotography = std::make_shared<CollapsingHeaderItem>("动物摄影");
 		auto smokeOnTheWater     = std::make_shared<CollapsingHeaderItem>("Smoke on the Water");
-		auto goldenClover        = std::make_shared<CollapsingHeaderItem>("Golden Clover");
+		auto goldenClover        = std::make_shared<CollapsingHeaderItem>("金三叶草");
 
 		dailyActivities->AddItem(std::make_shared<CommandItem>("setallactivitiescompleted"_J));
 		dailyActivities->AddItem(std::make_shared<CommandItem>("resetallactivities"_J));

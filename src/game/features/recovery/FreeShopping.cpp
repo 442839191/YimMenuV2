@@ -249,8 +249,8 @@ namespace YimMenu::Features
 
 	static FreeShopping _FreeShopping{
 	    "freeshopping",
-	    "Free Shopping",
-	    "Allows you to buy everything for free."};
+	    "免费购物",
+	    "允许你免费购买所有东西。"};
 
 
     static void NetGameServerGetPriceHook(rage::scrNativeCallContext* ctx)

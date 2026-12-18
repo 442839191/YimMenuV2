@@ -56,7 +56,7 @@ namespace YimMenu
 					auto color = message.m_Color;
 					color.Value.w = m_Opacity;
 					ImGui::PushStyleColor(ImGuiCol_Text, color.Value);
-					ImGui::TextWrapped("%s:", message.m_Sender.data());
+					ImGui::TextWrapped("%s：", message.m_Sender.data());
 					ImGui::PopStyleColor();
 					ImGui::SameLine();
 					ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 1.0f, 1.0f, m_Opacity));

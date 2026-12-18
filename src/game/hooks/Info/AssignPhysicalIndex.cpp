@@ -10,8 +10,8 @@ namespace YimMenu::Features
 {
 	static BoolCommand _NotifyOnPlayerJoin{
 	    "notifyonplayerjoin",
-	    "Notify on Player Join",
-	    "Notifies you when a player joins above the map",
+	    "玩家加入时通知",
+	    "有玩家进入地图上方时通知你",
 	    true};
 }
 

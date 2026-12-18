@@ -4,6 +4,11 @@ include(cmake/cross-compile.cmake)
 
 project(YimMenuV2 VERSION 0.0.1 DESCRIPTION "A new base using new C++ features optimised for speed and ease of use")
 
+# UI text is UTF-8; MSVC otherwise reads sources using the system codepage.
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
 # libs
 include(cmake/async-logger.cmake)
 include(cmake/imgui.cmake)

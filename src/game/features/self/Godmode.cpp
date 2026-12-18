@@ -27,5 +27,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static Godmode _Godmode{"godmode", "God Mode", "Blocks all incoming damage"};
+	static Godmode _Godmode{"godmode", "无敌模式", "免疫所有受到的伤害"};
 }

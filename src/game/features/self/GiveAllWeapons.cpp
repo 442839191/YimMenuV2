@@ -15,5 +15,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static GiveAllWeapons _GiveAllWeapons{"giveallweapons", "Give All Weapons", "Gives you all weapons"};
+	static GiveAllWeapons _GiveAllWeapons{"giveallweapons", "给予所有武器", "给予你所有武器"};
 }

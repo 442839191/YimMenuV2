@@ -6,8 +6,8 @@
 
 namespace YimMenu::Features
 {
-	static StringCommand _PedModelName{"pedmodelname", "Ped Model", "The model name of the ped you wish to spawn."};
-	static StringCommand _ObjectModelName{"objectmodelname", "Object Model", "The model name of the object you wish to spawn."};
+	static StringCommand _PedModelName{"pedmodelname", "行人模型", "要生成的行人模型名称。"};
+	static StringCommand _ObjectModelName{"objectmodelname", "物体模型", "要生成的物体模型名称。"};
 
 
 	class SpawnPed : public Command
@@ -19,7 +19,7 @@ namespace YimMenu::Features
 			auto model = _PedModelName.GetString();
 			if (!model.length())
 			{
-				Notifications::Show("Spawn Ped", "No model name provided.", NotificationType::Error);
+				Notifications::Show("生成行人", "未提供模型名称。", NotificationType::Error);
 				return;
 			}
 
@@ -30,7 +30,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Spawn Ped", "Invalid model name provided.", NotificationType::Error);
+				Notifications::Show("生成行人", "提供的模型名称无效。", NotificationType::Error);
 			}
 		}
 	};
@@ -44,7 +44,7 @@ namespace YimMenu::Features
 			auto model = _ObjectModelName.GetString();
 			if (!model.length())
 			{
-				Notifications::Show("Spawn Object", "No model name provided.", NotificationType::Error);
+				Notifications::Show("生成物体", "未提供模型名称。", NotificationType::Error);
 				return;
 			}
 
@@ -55,11 +55,11 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Spawn Object", "Invalid model name provided.", NotificationType::Error);
+				Notifications::Show("生成物体", "提供的模型名称无效。", NotificationType::Error);
 			}
 		}
 	};
 
-	static SpawnPed _SpawnPed{"spawnped", "Spawn Ped", "Spawns a ped at your current location."};
-	static SpawnObject _SpawnObject{"spawnobject", "Spawn Object", "Spawns an object at your current location."};
+	static SpawnPed _SpawnPed{"spawnped", "生成行人", "在当前位置生成一名行人。"};
+	static SpawnObject _SpawnObject{"spawnobject", "生成物体", "在当前位置生成一个物体。"};
 }

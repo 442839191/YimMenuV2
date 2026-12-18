@@ -43,31 +43,31 @@ namespace YimMenu::Features
 		    {25, "The Outcome Endeavour"},
 		    {26, "Mi O Melee"}
 		};
-		static ListCommand _KortzCenterPrimaryTarget{"kortzcenterheistprimarytarget", "Primary Target", "Primary target", kortzCenterTargets, 0};
+		static ListCommand _KortzCenterPrimaryTarget{"kortzcenterheistprimarytarget", "主要目标", "主要目标", kortzCenterTargets, 0};
 
-		static BoolCommand _KortzCenterHardMode{"kortzcenterheisthardmode", "Hard Mode", "Enables hard mode", true};
+		static BoolCommand _KortzCenterHardMode{"kortzcenterheisthardmode", "困难模式", "启用困难模式", true};
 
 		// --- Preps ---
-		static BoolCommand _KortzCenterGuardRoutes{"kortzcenterheistguardroutes", "Guard Routes", "Guard routes", true};
-		static BoolCommand _KortzCenterGlassCutter{"kortzcenterheistglasscutter", "Glass Cutter", "Glass cutter", true};
-		static BoolCommand _KortzCenterPowerDrills{"kortzcenterheistpowerdrills", "Power Drills", "Power drills", true};
-		static BoolCommand _KortzCenterEMPCharges{"kortzcenterheistempcharges", "EMP Charges", "EMP charges", true};
-		static BoolCommand _KortzCenterScopeOut{"kortzcenterheistscopeout", "Scope Out", "Scope out Kortz Center", true};
-		static BoolCommand _KortzCenterAlphaMail{"kortzcenterheistalphamail", "Alpha Mail Disguise", "Alpha mail disguise", true};
-		static BoolCommand _KortzCenterHazmat{"kortzcenterheisthazmat", "Hazmat Suit", "Hazmat suit", true};
-		static BoolCommand _KortzCenterStaffKeycard{"kortzcenterheiststaffkeycard", "Staff Key Card", "Staff key card", true};
-		static BoolCommand _KortzCenterTacticalEquip{"kortzcenterheisttacticalequip", "Tactical Equipment", "Tactical equipment", true};
-		static BoolCommand _KortzCenterHackingDevice{"kortzcenterheisthackingdevice", "Hacking Device", "Hacking device", true};
-		static BoolCommand _KortzCenterAccessCode{"kortzcenterheistaccesscode", "Access Code", "Access code", true};
-		static BoolCommand _KortzCenterUnmarkedWeapons{"kortzcenterheistunmarkedweapons", "Unmarked Weapons", "Unmarked weapons", true};
-		static BoolCommand _KortzCenterCaracara{"kortzcenterheistcaracara", "Armored Caracara", "Armored Caracara", true};
-		static BoolCommand _KortzCenterAnnihilator{"kortzcenterheistannihilator", "Annihilator Stealth", "Annihilator stealth", true};
+		static BoolCommand _KortzCenterGuardRoutes{"kortzcenterheistguardroutes", "守卫路线", "守卫路线", true};
+		static BoolCommand _KortzCenterGlassCutter{"kortzcenterheistglasscutter", "玻璃刀", "玻璃刀", true};
+		static BoolCommand _KortzCenterPowerDrills{"kortzcenterheistpowerdrills", "电钻", "电钻", true};
+		static BoolCommand _KortzCenterEMPCharges{"kortzcenterheistempcharges", "EMP 炸药", "EMP 炸药", true};
+		static BoolCommand _KortzCenterScopeOut{"kortzcenterheistscopeout", "踩点", "踩点 Kortz Center", true};
+		static BoolCommand _KortzCenterAlphaMail{"kortzcenterheistalphamail", "Alpha Mail 伪装", "Alpha Mail 伪装", true};
+		static BoolCommand _KortzCenterHazmat{"kortzcenterheisthazmat", "防化服", "防化服", true};
+		static BoolCommand _KortzCenterStaffKeycard{"kortzcenterheiststaffkeycard", "员工钥匙卡", "员工钥匙卡", true};
+		static BoolCommand _KortzCenterTacticalEquip{"kortzcenterheisttacticalequip", "战术装备", "战术装备", true};
+		static BoolCommand _KortzCenterHackingDevice{"kortzcenterheisthackingdevice", "黑客设备", "黑客设备", true};
+		static BoolCommand _KortzCenterAccessCode{"kortzcenterheistaccesscode", "门禁密码", "门禁密码", true};
+		static BoolCommand _KortzCenterUnmarkedWeapons{"kortzcenterheistunmarkedweapons", "无标记武器", "无标记武器", true};
+		static BoolCommand _KortzCenterCaracara{"kortzcenterheistcaracara", "装甲 Caracara", "装甲 Caracara", true};
+		static BoolCommand _KortzCenterAnnihilator{"kortzcenterheistannihilator", "隐形 Annihilator", "隐形 Annihilator", true};
 		static BoolCommand _KortzCenterManchez{"kortzcenterheistmanchez", "Manchez", "Manchez", true};
-		static BoolCommand _KortzCenterGuardShipments{"kortzcenterheistguardshipments", "Guard Shipments", "Guard shipments", true};
+		static BoolCommand _KortzCenterGuardShipments{"kortzcenterheistguardshipments", "守卫货物", "守卫货物", true};
 
 		// --- Scoping ---
-		static BoolCommand _KortzCenterScopeSecondary{"kortzcenterheistscopesecondary", "Secondary Targets", "Scope secondary targets", true};
-		static BoolCommand _KortzCenterScopePOI{"kortzcenterheistscopepoi", "Points of Interest", "Scope points of interest", true};
+		static BoolCommand _KortzCenterScopeSecondary{"kortzcenterheistscopesecondary", "次要目标", "踩点次要目标", true};
+		static BoolCommand _KortzCenterScopePOI{"kortzcenterheistscopepoi", "兴趣点", "踩点兴趣点", true};
 
 		// --- In-Heist Shortcuts ---
 		class SkipFingerprint : public Command
@@ -259,15 +259,15 @@ namespace YimMenu::Features
 			}
 		};
 
-		static SkipFingerprint _KortzCenterSkipFingerprint{"kortzcenterheistskipfingerprint", "Skip Fingerprint Hack", "Skips fingerprint hacking minigame in computer room"};
-		static SkipSignalNodes _KortzCenterSkipSignalNodes{"kortzcenterheistskipsignalnodes", "Skip Signal Nodes", "Skips signal nodes hacking at vault keypad"};
-		static SkipDataCrack _KortzCenterSkipDataCrack{"kortzcenterheistskipdatacrack", "Skip Data Crack", "Skips data crack minigame"};
-		static CutGlass _KortzCenterCutGlass{"kortzcenterheistcutglass", "Cut Glass", "Cuts display case glass instantly"};
-		static DisableLaserGrid _KortzCenterDisableLaser{"kortzcenterheistdisablelaser", "Disable Laser Grid", "Disables laser security grid"};
-		static TakePrimaryTarget _KortzCenterTakePrimary{"kortzcenterheisttakeprimary", "Take Primary Target", "Takes primary target painting (stand near it)"};
-		static TakeSecondaryTarget _KortzCenterTakeSecondary{"kortzcenterheisttakesecondary", "Take Secondary Target", "Takes secondary loot (stand near it)"};
-		static Setup _KortzCenterSetup{"kortzcenterheistsetup", "Setup", "Sets up Kortz Center heist"};
-		static AutoEnterPcAccessCode _KortzCenterAutoEnterPcAccessCode{"kortzcenterheistautoenterpcaccesscode", "Auto-Enter PC Access Code", "Automatically enters the PC access code"};
-		static DisableCameras _KortzCenterDisableCameras{"kortzcenterheistdisablecameras", "Disable Cameras", "Disables interior cameras"};
+		static SkipFingerprint _KortzCenterSkipFingerprint{"kortzcenterheistskipfingerprint", "跳过指纹破解", "跳过电脑室的指纹破解小游戏"};
+		static SkipSignalNodes _KortzCenterSkipSignalNodes{"kortzcenterheistskipsignalnodes", "跳过信号节点", "跳过金库键盘的信号节点破解"};
+		static SkipDataCrack _KortzCenterSkipDataCrack{"kortzcenterheistskipdatacrack", "跳过数据破解", "跳过数据破解小游戏"};
+		static CutGlass _KortzCenterCutGlass{"kortzcenterheistcutglass", "切开玻璃", "瞬间切开陈列柜玻璃"};
+		static DisableLaserGrid _KortzCenterDisableLaser{"kortzcenterheistdisablelaser", "禁用激光网", "禁用激光安保网"};
+		static TakePrimaryTarget _KortzCenterTakePrimary{"kortzcenterheisttakeprimary", "拿取主要目标", "拿取主要目标画作（站在附近）"};
+		static TakeSecondaryTarget _KortzCenterTakeSecondary{"kortzcenterheisttakesecondary", "拿取次要目标", "拿取次要战利品（站在附近）"};
+		static Setup _KortzCenterSetup{"kortzcenterheistsetup", "准备", "设置 Kortz Center 抢劫任务"};
+		static AutoEnterPcAccessCode _KortzCenterAutoEnterPcAccessCode{"kortzcenterheistautoenterpcaccesscode", "自动输入电脑门禁密码", "自动输入电脑门禁密码"};
+		static DisableCameras _KortzCenterDisableCameras{"kortzcenterheistdisablecameras", "禁用摄像头", "禁用室内摄像头"};
 	}
 }

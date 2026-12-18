@@ -5,9 +5,9 @@
 
 namespace YimMenu::Features
 {
-	static IntCommand _NetworkTimeHour{"networktimehour", "Hour", "Set hour (0-23)", 0, 23, 12};
-	static IntCommand _NetworkTimeMinute{"networktimeminute", "Minute", "Set minute (0-59)", 0, 59, 0};
-	static IntCommand _NetworkTimeSecond{"networktimesecond", "Second", "Set second (0-59)", 0, 59, 0};
+	static IntCommand _NetworkTimeHour{"networktimehour", "时", "设置小时（0-23）", 0, 23, 12};
+	static IntCommand _NetworkTimeMinute{"networktimeminute", "分", "设置分钟（0-59）", 0, 59, 0};
+	static IntCommand _NetworkTimeSecond{"networktimesecond", "秒", "设置秒（0-59）", 0, 59, 0};
 
 
 	class SetNetworkTime : public Command
@@ -39,6 +39,6 @@ namespace YimMenu::Features
 		}
 	};
 
-	static SetNetworkTime _SetTime{"setnetworktime", "Set Time", "Sets the current online time"};
-	static FreezeNetworkTime _FreezeTime{"freezenetworktime", "Freeze Time", "Freezes the online clock at the selected time"};
+	static SetNetworkTime _SetTime{"setnetworktime", "设置时间", "设置当前线上时间"};
+	static FreezeNetworkTime _FreezeTime{"freezenetworktime", "冻结时间", "将线上时钟冻结在指定时间"};
 }

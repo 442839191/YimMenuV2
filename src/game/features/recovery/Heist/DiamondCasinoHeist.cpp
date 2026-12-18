@@ -13,10 +13,10 @@ namespace YimMenu::Features
 {
 	namespace DiamondCasinoHeist
 	{
-		static IntCommand _DiamondCasinoHeistCut1{"diamondcasinoheistcut1", "Player 1", "Player 1 cut", std::nullopt, std::nullopt, 0};
-		static IntCommand _DiamondCasinoHeistCut2{"diamondcasinoheistcut2", "Player 2", "Player 2 cut", std::nullopt, std::nullopt, 0};
-		static IntCommand _DiamondCasinoHeistCut3{"diamondcasinoheistcut3", "Player 3", "Player 3 cut", std::nullopt, std::nullopt, 0};
-		static IntCommand _DiamondCasinoHeistCut4{"diamondcasinoheistcut4", "Player 4", "Player 4 cut", std::nullopt, std::nullopt, 0};
+		static IntCommand _DiamondCasinoHeistCut1{"diamondcasinoheistcut1", "玩家 1", "玩家 1 分红", std::nullopt, std::nullopt, 0};
+		static IntCommand _DiamondCasinoHeistCut2{"diamondcasinoheistcut2", "玩家 2", "玩家 2 分红", std::nullopt, std::nullopt, 0};
+		static IntCommand _DiamondCasinoHeistCut3{"diamondcasinoheistcut3", "玩家 3", "玩家 3 分红", std::nullopt, std::nullopt, 0};
+		static IntCommand _DiamondCasinoHeistCut4{"diamondcasinoheistcut4", "玩家 4", "玩家 4 分红", std::nullopt, std::nullopt, 0};
 
 		class SetCuts : public Command
 		{
@@ -49,54 +49,54 @@ namespace YimMenu::Features
 		};
 
 		static std::vector<std::pair<int, const char*>> diamondCasinoHeistDifficulty = {
-			{0, "Normal"},
-			{1, "Hard"}
+			{0, "普通"},
+			{1, "困难"}
 		};
-		static ListCommand _DiamondCasinoHeistDifficulty{"diamondcasinoheistdifficulty", "Difficulty", "Heist difficulty", diamondCasinoHeistDifficulty, 0};
+		static ListCommand _DiamondCasinoHeistDifficulty{"diamondcasinoheistdifficulty", "难度", "抢劫任务难度", diamondCasinoHeistDifficulty, 0};
 
 		static std::vector<std::pair<int, const char*>> diamondCasinoHeistPrimaryTarget = {
-			{3, "Diamonds"},
-			{1, "Gold"},
-			{2, "Artwork"},
-			{0, "Cash"}
+			{3, "钻石"},
+			{1, "黄金"},
+			{2, "艺术品"},
+			{0, "现金"}
 		};
-		static ListCommand _DiamondCasinoHeistPrimaryTarget{"diamondcasinoheistprimarytarget", "Primary Target", "Primary target", diamondCasinoHeistPrimaryTarget, 3};
+		static ListCommand _DiamondCasinoHeistPrimaryTarget{"diamondcasinoheistprimarytarget", "主要目标", "主要目标", diamondCasinoHeistPrimaryTarget, 3};
 
 		static ListCommand* _DiamondCasinoHeistGunmanPtr = nullptr;
 		static ListCommand* _DiamondCasinoHeistApproachPtr = nullptr;
 
 		static std::vector<std::vector<std::vector<std::pair<int, const char*>>>> diamondCasinoHeistWeapon = {
 			{
-				{{0, "MK II Shotgun Loadout"}, {1, "MK II Rifle Loadout"}},
-				{{0, "MK II SMG Loadout"}, {1, "MK II Rifle Loadout"}},
-				{{0, "MK II Shotgun Loadout"}, {1, "MK II Rifle Loadout"}}
+				{{0, "MK II 霰弹枪套装"}, {1, "MK II 步枪套装"}},
+				{{0, "MK II 冲锋枪套装"}, {1, "MK II 步枪套装"}},
+				{{0, "MK II 霰弹枪套装"}, {1, "MK II 步枪套装"}}
 			},
 			{
-				{{0, "Rifle Loadout"}, {1, "Shotgun Loadout"}},
-				{{0, "Rifle Loadout"}, {1, "Shotgun Loadout"}},
-				{{0, "Rifle Loadout"}, {1, "Shotgun Loadout"}}
+				{{0, "步枪套装"}, {1, "霰弹枪套装"}},
+				{{0, "步枪套装"}, {1, "霰弹枪套装"}},
+				{{0, "步枪套装"}, {1, "霰弹枪套装"}}
 			},
 			{
-				{{0, "Combat PDW Loadout"}, {1, "Rifle Loadout"}},
-				{{0, "Shotgun Loadout"}, {1, "Rifle Loadout"}},
-				{{0, "Shotgun Loadout"}, {1, "Combat MG Loadout"}}
+				{{0, "战斗 PDW 套装"}, {1, "步枪套装"}},
+				{{0, "霰弹枪套装"}, {1, "步枪套装"}},
+				{{0, "霰弹枪套装"}, {1, "战斗机枪套装"}}
 			},
 			{
-				{{0, "SMG Loadout"}, {1, "Shotgun Loadout"}},
-				{{0, "Machine Pistol Loadout"}, {1, "Shotgun Loadout"}},
-				{{0, "SMG Loadout"}, {1, "Shotgun Loadout"}}
+				{{0, "冲锋枪套装"}, {1, "霰弹枪套装"}},
+				{{0, "机关手枪套装"}, {1, "霰弹枪套装"}},
+				{{0, "冲锋枪套装"}, {1, "霰弹枪套装"}}
 			},
 			{
-				{{0, "Micro SMG Loadout"}, {1, "Machine Pistol Loadout"}},
-				{{0, "Micro SMG Loadout"}, {1, "Shotgun Loadout"}},
-				{{0, "Shotgun Loadout"}, {1, "Revolver Loadout"}}},
+				{{0, "微型冲锋枪套装"}, {1, "机关手枪套装"}},
+				{{0, "微型冲锋枪套装"}, {1, "霰弹枪套装"}},
+				{{0, "霰弹枪套装"}, {1, "左轮手枪套装"}}},
 			{
 				{{0, "                                        "}, {1, ""}},
 				{{0, ""}, {1, ""}},
 				{{0, ""}, {1, ""}}
 			}
 		};
-		static ListCommand _DiamondCasinoHeistWeapon{"diamondcasinoheistweapon", "Weapon", "Weapon", diamondCasinoHeistWeapon[5][0], 0};
+		static ListCommand _DiamondCasinoHeistWeapon{"diamondcasinoheistweapon", "武器", "武器", diamondCasinoHeistWeapon[5][0], 0};
 
 		static std::vector<std::pair<int, const char*>> diamondCasinoHeistGunman = {
 			{0, "Chester McCoy"},
@@ -104,7 +104,7 @@ namespace YimMenu::Features
 			{2, "Patrick McReary"},
 			{3, "Charlie Reed"},
 			{4, "Karl Abolaji"},
-			{5, "Remove Gunman"}
+			{5, "移除枪手"}
 		};
 
 		class Gunman : public ListCommand
@@ -117,12 +117,12 @@ namespace YimMenu::Features
 				_DiamondCasinoHeistWeapon.SetState(0);
 			}
 		};
-		static Gunman _DiamondCasinoHeistGunman{"diamondcasinoheistgunman", "Gunman", "Gunman", diamondCasinoHeistGunman, 5};
+		static Gunman _DiamondCasinoHeistGunman{"diamondcasinoheistgunman", "枪手", "枪手", diamondCasinoHeistGunman, 5};
 
 		static std::vector<std::pair<int, const char*>> diamondCasinoHeistApproach = {
-			{0, "Silent & Sneaky"},
-			{1, "The Big Con"},
-			{2, "Aggressive"}
+			{0, "潜行无声"},
+			{1, "伪装潜入"},
+			{2, "强攻"}
 		};
 
 		class Approach : public ListCommand
@@ -135,7 +135,7 @@ namespace YimMenu::Features
 				_DiamondCasinoHeistWeapon.SetState(0);
 			}
 		};
-		static Approach _DiamondCasinoHeistApproach{"diamondcasinoheistapproach", "Approach", "Heist approach", diamondCasinoHeistApproach, 0};
+		static Approach _DiamondCasinoHeistApproach{"diamondcasinoheistapproach", "方式", "抢劫任务方式", diamondCasinoHeistApproach, 0};
 
 		static struct InitPtrs
 		{
@@ -154,7 +154,7 @@ namespace YimMenu::Features
 			{{0, "Issi Classic"}, {1, "Asbo"}, {2, "Kanjo"}, {3, "Sentinel Classic"}},
 			{{0, "                           "}, {1, ""}, {2, ""}, {3, ""}}
 		};
-		static ListCommand _DiamondCasinoHeistVehicle{"diamondcasinoheistvehicle", "Vehicle", "Vehicle", diamondCasinoHeistVehicle[5], 0};
+		static ListCommand _DiamondCasinoHeistVehicle{"diamondcasinoheistvehicle", "载具", "载具", diamondCasinoHeistVehicle[5], 0};
 
 		static std::vector<std::pair<int, const char*>> diamondCasinoHeistDriver = {
 			{0, "Chester McCoy"},
@@ -162,7 +162,7 @@ namespace YimMenu::Features
 			{2, "Taliana Martinez"},
 			{3, "Zach Nelson"},
 			{4, "Karim Denz"},
-			{5, "Remove Driver"}
+			{5, "移除司机"}
 		};
 
 		class Driver : public ListCommand
@@ -175,7 +175,7 @@ namespace YimMenu::Features
 				_DiamondCasinoHeistVehicle.SetState(0);
 			}
 		};
-		static Driver _DiamondCasinoHeistDriver{"diamondcasinoheistdriver", "Driver", "Driver", diamondCasinoHeistDriver, 5};
+		static Driver _DiamondCasinoHeistDriver{"diamondcasinoheistdriver", "司机", "司机", diamondCasinoHeistDriver, 5};
 
 		static std::vector<std::pair<int, const char*>> diamondCasinoHeistHacker = {
 			{4, "Avi Schwartzman"},
@@ -183,9 +183,9 @@ namespace YimMenu::Features
 			{2, "Christian Feltz"},
 			{3, "Yohan Blair"},
 			{1, "Rickie Lukens"},
-			{6, "Remove Hacker"}
+			{6, "移除黑客"}
 		};
-		static ListCommand _DiamondCasinoHeistHacker{"diamondcasinoheisthacker", "Hacker", "Hacker", diamondCasinoHeistHacker, 6};
+		static ListCommand _DiamondCasinoHeistHacker{"diamondcasinoheisthacker", "黑客", "黑客", diamondCasinoHeistHacker, 6};
 
 		class Setup : public Command
 		{
@@ -249,7 +249,7 @@ namespace YimMenu::Features
 			}
 		};
 
-		static IntCommand _DiamondCasinoHeistPotentialTake{"diamondcasinoheistpotentialtake", "Potential Take", "Updates potential take", std::nullopt, std::nullopt, 0};
+		static IntCommand _DiamondCasinoHeistPotentialTake{"diamondcasinoheistpotentialtake", "潜在收益", "更新潜在收益", std::nullopt, std::nullopt, 0};
 
 		class SetPotentialTake : public Command
 		{
@@ -267,21 +267,21 @@ namespace YimMenu::Features
 					if (tunable.IsReady())
 						tunable.Set(_DiamondCasinoHeistPotentialTake.GetState());
 					break;
-				} // "Cash"
+				} // "现金"
 				case 1:
 				{
 					static Tunable tunable{static_cast<joaat_t>(-582734553)};
 					if (tunable.IsReady())
 						tunable.Set(_DiamondCasinoHeistPotentialTake.GetState());
 					break;
-				} // "Gold"
+				} // "黄金"
 				case 2:
 				{
 					static Tunable tunable{1934398910};
 					if (tunable.IsReady())
 						tunable.Set(_DiamondCasinoHeistPotentialTake.GetState());
 					break;
-				} // "Artwork"
+				} // "艺术品"
 				case 3:
 				{
 					static Tunable tunable{1277889925};
@@ -294,7 +294,7 @@ namespace YimMenu::Features
 			}
 		};
 
-		static IntCommand _DiamondCasinoHeistActualTake{"diamondcasinoheistactualtake", "Actual Take", "Updates actual take", std::nullopt, std::nullopt, 0};
+		static IntCommand _DiamondCasinoHeistActualTake{"diamondcasinoheistactualtake", "实际收益", "更新实际收益", std::nullopt, std::nullopt, 0};
 
 		class SetActualTake : public Command
 		{
@@ -367,14 +367,14 @@ namespace YimMenu::Features
 			}
 		};
 
-		static SetCuts _DiamondCasinoHeistSetCuts{"diamondcasinoheistsetcuts", "Set Cuts", "Sets heist cut"};
-		static ForceReady _DiamondCasinoHeistForceReady{"diamondcasinoheistforceready", "Force Ready", "Forces all players to be ready"};
-		static Setup _DiamondCasinoHeistSetup{"diamondcasinoheistsetup", "Setup", "Sets up diamond casino heist"};
-		static SetPotentialTake _DiamondCasinoHeistSetPotentialTake{"diamondcasinoheistsetpotentialtake", "Set Potential Take", "Updates potential take"};
-		static SetActualTake _DiamondCasinoHeistSetActualTake{"diamondcasinoheistsetactualtake", "Set Actual Take", "Updates actual take"};
-		static SkipHacking _DiamondCasinoHeistSkipHacking{"diamondcasinoheistskiphacking", "Skip Hacking", "Skips hacking process"};
-		static SkipDrilling _DiamondCasinoHeistSkipDrilling{"diamondcasinoheistskipdrilling", "Skip Drilling", "Skips drilling process"};
-		static SoloMantrap _DiamondCasinoHeistSoloMantrap{"diamondcasinoheistsolomantrap", "Solo Mantrap", "Skips card swiping process"};
-		static InstantFinish _DiamondCasinoHeistInstantFinish{"diamondcasinoheistinstantfinish", "Instant Finish", "Instantly passes the heist"};
+		static SetCuts _DiamondCasinoHeistSetCuts{"diamondcasinoheistsetcuts", "设置分红", "设置抢劫分红"};
+		static ForceReady _DiamondCasinoHeistForceReady{"diamondcasinoheistforceready", "强制准备", "强制所有玩家准备就绪"};
+		static Setup _DiamondCasinoHeistSetup{"diamondcasinoheistsetup", "准备", "设置 Diamond Casino 抢劫任务"};
+		static SetPotentialTake _DiamondCasinoHeistSetPotentialTake{"diamondcasinoheistsetpotentialtake", "设置潜在收益", "更新潜在收益"};
+		static SetActualTake _DiamondCasinoHeistSetActualTake{"diamondcasinoheistsetactualtake", "设置实际收益", "更新实际收益"};
+		static SkipHacking _DiamondCasinoHeistSkipHacking{"diamondcasinoheistskiphacking", "跳过黑客破解", "跳过黑客破解过程"};
+		static SkipDrilling _DiamondCasinoHeistSkipDrilling{"diamondcasinoheistskipdrilling", "跳过钻孔", "跳过钻孔过程"};
+		static SoloMantrap _DiamondCasinoHeistSoloMantrap{"diamondcasinoheistsolomantrap", "单人门禁", "跳过刷卡过程"};
+		static InstantFinish _DiamondCasinoHeistInstantFinish{"diamondcasinoheistinstantfinish", "立即完成", "立即通关该抢劫任务"};
 	}
 }

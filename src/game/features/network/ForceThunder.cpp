@@ -30,5 +30,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static ForceThunder _ForceThunder{"forcethunder", "Force Thunder", "Forces the weather to thunder for all players in the session"};
+	static ForceThunder _ForceThunder{"forcethunder", "强制雷暴", "强制战局内所有玩家处出现雷暴天气"};
 }

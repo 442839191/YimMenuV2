@@ -123,9 +123,9 @@ namespace YimMenu
 			{
 				// folders
 				ImGui::SetNextItemWidth(300.f);
-				if (ImGui::BeginCombo("", folder.empty() ? "Root" : folder.c_str()))
+				if (ImGui::BeginCombo("", folder.empty() ? "根目录" : folder.c_str()))
 				{
-					if (ImGui::Selectable("Root", folder == ""))
+					if (ImGui::Selectable("根目录", folder == ""))
 					{
 						folder.clear();
 						FiberPool::Push([this] {
@@ -148,7 +148,7 @@ namespace YimMenu
 				// files
 				static std::string search;
 				ImGui::SetNextItemWidth(300);
-				if (ImGui::InputTextWithHint("###outfitname", "Search", &search))
+				if (ImGui::InputTextWithHint("###outfitname", "搜索", &search))
 					std::transform(search.begin(), search.end(), search.begin(), tolower);
 				if (ImGui::BeginListBox("##saved_outfits", ImVec2(300, 300)))
 				{
@@ -171,14 +171,14 @@ namespace YimMenu
 
 		void RenderSaveButton(bool saveToNewFolder)
 		{
-			if (ImGui::Button("Save Outfit"))
+			if (ImGui::Button("保存装扮"))
 				FiberPool::Push([saveToNewFolder, this] {
 					std::string fileName = TrimString(outfitName);
 					strcpy(outfitName, "");
 
 					if (!fileName.size())
 					{
-						Notifications::Show("Outfit", "Filename empty!", NotificationType::Warning);
+						Notifications::Show("装扮", "文件名为空！", NotificationType::Warning);
 						return;
 					}
 
@@ -198,15 +198,15 @@ namespace YimMenu
 		{
 			ImGui::BeginGroup();
 			{
-				if (ImGui::Button("Refresh list"))
+				if (ImGui::Button("刷新列表"))
 					FiberPool::Push([this] {
 						Outfit::OutfitEditor::RefreshList(folder, folders, files);
 					});
 				ImGui::Spacing();
 				static bool applyHair = false;
-				ImGui::Checkbox("Apply hair", &applyHair);
+				ImGui::Checkbox("应用发型", &applyHair);
 				ImGui::Spacing();
-				if (ImGui::Button("Apply Selected Outfit"))
+				if (ImGui::Button("应用所选装扮"))
 					FiberPool::Push([this] {
 						Outfit::OutfitEditor::ApplyOutfitFromJson(folder, file, applyHair);
 						applyHair = false; // reset everytime
@@ -216,14 +216,14 @@ namespace YimMenu
 				ImGui::Spacing();
 
 				// save outfit
-				ImGui::Text("Outfit Name");
+				ImGui::Text("装扮名称");
 				ImGui::SameLine();
 				ImGui::SetNextItemWidth(250);
 				ImGui::InputText("##filename", outfitName, IM_ARRAYSIZE(outfitName));
 
 				if (folder.empty())
 				{
-					ImGui::Text("Folder Name");
+					ImGui::Text("文件夹名称");
 					ImGui::SameLine();
 					ImGui::SetNextItemWidth(250);
 					ImGui::InputText("##foldername", newFolder, IM_ARRAYSIZE(newFolder));
@@ -239,15 +239,15 @@ namespace YimMenu
 	std::shared_ptr<Category> CreateOutfitsMenu()
 	{
 		static OutfitEditorMenu editor{};
-		auto category = std::make_shared<Category>("Outfit Editor");
+		auto category = std::make_shared<Category>("装扮编辑器");
 
 		category->AddItem(std::make_shared<ImGuiItem>([] {
-			if (ImGui::Button("Refresh Stats"))
+			if (ImGui::Button("刷新属性"))
 				FiberPool::Push([] {
 					editor.RefreshStats();
 				});
 			ImGui::SameLine();
-			if (ImGui::Button("Randomize Outfit"))
+			if (ImGui::Button("随机装扮"))
 				FiberPool::Push([] {
 					Self::GetPed().RandomizeOutfit2();
 				});

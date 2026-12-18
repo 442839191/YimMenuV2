@@ -91,7 +91,7 @@ namespace YimMenu::Features
 	    {83, "Eclipse Towers, Penthouse Suite 1"},
 	    {84, "Eclipse Towers, Penthouse Suite 2"},
 	    {85, "Eclipse Towers, Penthouse Suite 3"},
-	    {86, "Private Yacht"},
+	    {86, "私人游艇"},
 	    {87, "Lombank West"},
 	    {88, "Maze Bank West"},
 	    {89, "Arcadius Business Center"},
@@ -108,13 +108,13 @@ namespace YimMenu::Features
 	    {100, "Grapeseed Clubhouse"},
 	    {101, "Paleto Bay Clubhouse"},
 	    {102, "Vespucci Beach Clubhouse"},
-	    {103, "Office Garage 1"},
-	    {104, "Office Garage 2"},
-	    {105, "Office Garage 3"},
-	    {115, "Vehicle Warehouse"},
+	    {103, "办公室车库 1"},
+	    {104, "办公室车库 2"},
+	    {105, "办公室车库 3"},
+	    {115, "载具仓库"},
 	};
 
-	static ListCommand _SelectedProperty{"sendtopropertyindex", "Send to Property Index", "The property index to send the player(s) to", g_Properties, 1};
+	static ListCommand _SelectedProperty{"sendtopropertyindex", "传送到房产索引", "要将玩家传送到的房产索引", g_Properties, 1};
 
 	class SendToProperty : public PlayerCommand
 	{
@@ -141,5 +141,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static SendToProperty _SendToProperty{"sendtoproperty", "Send to Property", "Sends the player to the selected property"};
+	static SendToProperty _SendToProperty{"sendtoproperty", "传送到房产", "将该玩家传送到选中的房产"};
 }

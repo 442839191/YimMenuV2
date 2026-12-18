@@ -56,7 +56,7 @@ namespace YimMenu::Submenus
 			ImGui::SetNextWindowPos(
 			    ImVec2(ImGui::GetWindowPos().x + ImGui::GetWindowSize().x + offset, ImGui::GetWindowPos().y));
 			ImGui::SetNextWindowSize(ImVec2(215, ImGui::GetWindowSize().y));
-			ImGui::Begin("Player List", nullptr, ImGuiWindowFlags_NoDecoration);
+			ImGui::Begin("玩家列表", nullptr, ImGuiWindowFlags_NoDecoration);
 
 			BoolCommandItem("spectate"_J).Draw();
 			for (auto& [id, player] : sortedPlayers)
@@ -99,7 +99,7 @@ namespace YimMenu::Submenus
 		}
 		else
 		{
-			if (ImGui::BeginCombo("Players", YimMenu::Players::GetSelected().GetName()))
+			if (ImGui::BeginCombo("玩家", YimMenu::Players::GetSelected().GetName()))
 			{
 				for (auto& [id, player] : sortedPlayers)
 				{
@@ -115,7 +115,7 @@ namespace YimMenu::Submenus
 
 	Players::Players() :
 		#define ICON_FA_USERS "\xef\x83\x80"
-	    Submenu::Submenu("Players", ICON_FA_USERS)
+	    Submenu::Submenu("玩家", ICON_FA_USERS)
 	{
 		AddCategory(std::move(BuildInfoMenu()));
 		AddCategory(std::move(BuildTrollMenu()));

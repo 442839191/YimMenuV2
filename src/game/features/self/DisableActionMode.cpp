@@ -14,5 +14,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static DisableActionMode _DisableActionMode{"disableactionmode", "Disable Action Mode", "Disables the player's janky movement during combat."};
+	static DisableActionMode _DisableActionMode{"disableactionmode", "禁用行动模式", "禁用玩家战斗时僵硬的动作。"};
 };

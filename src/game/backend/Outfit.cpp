@@ -61,7 +61,7 @@ namespace YimMenu
 
 			if (!std::filesystem::exists(file))
 			{
-				Notifications::Show("Outfit", "File does not exist.", NotificationType::Error);
+				Notifications::Show("装扮", "文件不存在。", NotificationType::Error);
 				return;
 			}
 
@@ -83,7 +83,7 @@ namespace YimMenu
 
 			if (j["model"] != Self::GetPed().GetModel())
 			{
-				Notifications::Show("Oufit", "Ped models different.", NotificationType::Error);
+				Notifications::Show("装扮", "角色模型不同。", NotificationType::Error);
 				return;
 			}
 

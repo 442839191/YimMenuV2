@@ -361,26 +361,26 @@ namespace YimMenu::Submenus
 		switch (data->GetType())
 		{
 		case sStatData::Type::_BOOL:
-			return ImGui::Checkbox("Value", &value.m_AsBool);
+			return ImGui::Checkbox("值", &value.m_AsBool);
 		case sStatData::Type::FLOAT:
-			return ImGui::InputFloat("Value", &value.m_AsFloat[0]);
+			return ImGui::InputFloat("值", &value.m_AsFloat[0]);
 		case sStatData::Type::INT:
-			return ImGui::InputInt("Value", &value.m_AsInt);
+			return ImGui::InputInt("值", &value.m_AsInt);
 		case sStatData::Type::UINT32:
-			return ImGui::InputScalar("Value", ImGuiDataType_U32, &value.m_AsInt);
+			return ImGui::InputScalar("值", ImGuiDataType_U32, &value.m_AsInt);
 		case sStatData::Type::UINT16:
-			return ImGui::InputScalar("Value", ImGuiDataType_U16, &value.m_AsInt);
+			return ImGui::InputScalar("值", ImGuiDataType_U16, &value.m_AsInt);
 		case sStatData::Type::UINT8:
-			return ImGui::InputScalar("Value", ImGuiDataType_U8, &value.m_AsInt);
+			return ImGui::InputScalar("值", ImGuiDataType_U8, &value.m_AsInt);
 		case sStatData::Type::INT64:
-			return ImGui::InputScalar("Value", ImGuiDataType_S64, &value.m_AsU64);
+			return ImGui::InputScalar("值", ImGuiDataType_S64, &value.m_AsU64);
 		case sStatData::Type::UINT64:
 		case sStatData::Type::USERID:
-			return ImGui::InputScalar("Value", ImGuiDataType_U64, &value.m_AsU64);
+			return ImGui::InputScalar("值", ImGuiDataType_U64, &value.m_AsU64);
 		case sStatData::Type::STRING:
-			return ImGui::InputText("Value", value.m_AsString, sizeof(value.m_AsString));
+			return ImGui::InputText("值", value.m_AsString, sizeof(value.m_AsString));
 		case sStatData::Type::PACKED:
-			return ImGui::Bitfield("Value", &value.m_AsU64);
+			return ImGui::Bitfield("值", &value.m_AsU64);
 		case sStatData::Type::POS:
 			ImGui::PushItemWidth(50.0f);
 			ImGui::InputFloat("X", &value.m_AsFloat[0]);
@@ -393,27 +393,27 @@ namespace YimMenu::Submenus
 		case sStatData::Type::DATE:
 		{
 			ImGui::PushItemWidth(60.0f);
-			ImGui::InputScalar("Year", ImGuiDataType_U32, &value.m_Date.Year);
+			ImGui::InputScalar("年", ImGuiDataType_U32, &value.m_Date.Year);
 			ImGui::SameLine();
 			ImGui::PopItemWidth();
 			ImGui::PushItemWidth(50.0f);
-			ImGui::InputScalar("Month", ImGuiDataType_U32, &value.m_Date.Month);
+			ImGui::InputScalar("月", ImGuiDataType_U32, &value.m_Date.Month);
 			ImGui::SameLine();
-			ImGui::InputScalar("Day", ImGuiDataType_U32, &value.m_Date.Day);
+			ImGui::InputScalar("日", ImGuiDataType_U32, &value.m_Date.Day);
 			ImGui::SameLine();
-			ImGui::InputScalar("Hour", ImGuiDataType_U32, &value.m_Date.Hour);
+			ImGui::InputScalar("时", ImGuiDataType_U32, &value.m_Date.Hour);
 			ImGui::SameLine();
-			ImGui::InputScalar("Minute", ImGuiDataType_U32, &value.m_Date.Minute);
+			ImGui::InputScalar("分", ImGuiDataType_U32, &value.m_Date.Minute);
 			ImGui::SameLine();
-			ImGui::InputScalar("Second", ImGuiDataType_U32, &value.m_Date.Second);
+			ImGui::InputScalar("秒", ImGuiDataType_U32, &value.m_Date.Second);
 			ImGui::SameLine();
-			ImGui::InputScalar("Millisecond", ImGuiDataType_U32, &value.m_Date.Millisecond);
+			ImGui::InputScalar("毫秒", ImGuiDataType_U32, &value.m_Date.Millisecond);
 			ImGui::PopItemWidth();
 			if (CheckDate(value.m_Date))
 				return true;
 			else
 			{
-				ImGui::TextColored(ImVec4(0.957f, 0.643f, 0.376f, 1.00f), "The entered date or time is invalid, please recheck the input data.");
+				ImGui::TextColored(ImVec4(0.957f, 0.643f, 0.376f, 1.00f), "输入的日期或时间无效，请检查输入数据。");
 				return false;
 			}
 		}
@@ -421,7 +421,7 @@ namespace YimMenu::Submenus
 		case sStatData::Type::TEXTLABEL:
 		default:
 			ImGui::BeginDisabled();
-			ImGui::Text("Data type not supported");
+			ImGui::Text("不支持的数据类型");
 			ImGui::EndDisabled();
 			return false; // data type not supported
 		}
@@ -475,29 +475,29 @@ namespace YimMenu::Submenus
 	{
 		ImGui::SetNextItemWidth(150.f);
 		if (info.m_IsBoolStat)
-			return ImGui::Checkbox("Value##packed", &value.m_AsBool);
+			return ImGui::Checkbox("值##packed", &value.m_AsBool);
 		else
-			return ImGui::InputScalar("Value##packed", ImGuiDataType_U8, &value.m_AsInt);
+			return ImGui::InputScalar("值##packed", ImGuiDataType_U8, &value.m_AsInt);
 	}
 
 	std::shared_ptr<Category> BuildStatEditorMenu()
 	{
-		auto menu = std::make_shared<Category>("Stat Editor");
-		auto normal = std::make_shared<Group>("Regular");
-		auto packed = std::make_shared<Group>("Packed");
-		auto packed_range = std::make_shared<Group>("Packed Range");
-		auto from_clipboard = std::make_shared<Group>("From Clipboard");
+		auto menu = std::make_shared<Category>("属性编辑器");
+		auto normal = std::make_shared<Group>("常规");
+		auto packed = std::make_shared<Group>("打包");
+		auto packed_range = std::make_shared<Group>("打包范围");
+		auto from_clipboard = std::make_shared<Group>("从剪贴板");
 
 		normal->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("原生函数尚未缓存");
 
 			static StatInfo current_info;
 			static char stat_buf[48]{};
 			static StatValue value{};
 
 			ImGui::SetNextItemWidth(300.f);
-			if (ImGui::InputText("Name", stat_buf, sizeof(stat_buf)))
+			if (ImGui::InputText("名称", stat_buf, sizeof(stat_buf)))
 			{
 				current_info = GetStatInfo(stat_buf);
 				if (current_info.IsValid())
@@ -505,10 +505,10 @@ namespace YimMenu::Submenus
 			}
 
 			if (!current_info.IsValid())
-				return ImGui::TextDisabled("Stat not found");
+				return ImGui::TextDisabled("未找到属性");
 			else if (current_info.m_Normalized)
 			{
-				ImGui::Text("Normalized name to: %s", current_info.m_Name.data());
+				ImGui::Text("名称已规范化为：%s", current_info.m_Name.data());
 			}
 
 			bool can_edit = RenderStatEditor(value, current_info.m_Data);
@@ -516,11 +516,11 @@ namespace YimMenu::Submenus
 			if (can_edit)
 				can_edit = !current_info.m_Data->IsControlledByNetshop();			
 
-			if (ImGui::Button("Refresh"))
+			if (ImGui::Button("刷新"))
 				ReadStat(current_info.m_NameHash,value, current_info.m_Data);
 			ImGui::SameLine();
 			ImGui::BeginDisabled(!can_edit);
-			if (ImGui::Button("Write"))
+			if (ImGui::Button("写入"))
 				FiberPool::Push([] {
 					WriteStat(current_info.m_NameHash, value, current_info.m_Data);
 				});
@@ -529,20 +529,20 @@ namespace YimMenu::Submenus
 					WriteStat(current_info.m_NameHash, value, current_info.m_Data);
 				});
 			if (!can_edit && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-				ImGui::SetTooltip("This stat should not be edited by the client. Right-click to force the write anyway");
+				ImGui::SetTooltip("客户端不应编辑此属性。右键点击可强制写入");
 			ImGui::EndDisabled();
 		}));
 
 		packed->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("原生函数尚未缓存");
 
 			// TODO: improve packed stat editor
 			static PackedStatInfo current_info{0, false, true};
 			static StatValue value{};
 
 			ImGui::SetNextItemWidth(200.f);
-			if (ImGui::InputInt("Index", &current_info.m_Index))
+			if (ImGui::InputInt("索引", &current_info.m_Index))
 			{
 				current_info = GetPackedStatInfo(current_info.m_Index);
 				if (current_info.IsValid())
@@ -550,14 +550,14 @@ namespace YimMenu::Submenus
 			}
 
 			if (!current_info.IsValid())
-				return ImGui::TextDisabled("Index not valid");
+				return ImGui::TextDisabled("索引无效");
 
 			RenderPackedStatEditor(value, current_info);
 
-			if (ImGui::Button("Refresh##packed"))
+			if (ImGui::Button("刷新##packed"))
 				ReadPackedStat(value, current_info);
 			ImGui::SameLine();
-			if (ImGui::Button("Write##packed"))
+			if (ImGui::Button("写入##packed"))
 				FiberPool::Push([] {
 					WritePackedStat(value, current_info);
 				});
@@ -565,19 +565,19 @@ namespace YimMenu::Submenus
 
 		packed_range->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("原生函数尚未缓存");
 
 			static int start{}, end{}, value{};
 
 			ImGui::SetNextItemWidth(150.f);
-			ImGui::InputInt("Start", &start);
+			ImGui::InputInt("起始", &start);
 			ImGui::SameLine();
 			ImGui::SetNextItemWidth(150.f);
-			ImGui::InputInt("End", &end);
+			ImGui::InputInt("结束", &end);
 			ImGui::SetNextItemWidth(150.f);
-			ImGui::InputScalar("Value##packed_range", ImGuiDataType_U8, &value);
+			ImGui::InputScalar("值##packed_range", ImGuiDataType_U8, &value);
 			ImGui::SameLine();
-			if (ImGui::Button("Write##packed_range"))
+			if (ImGui::Button("写入##packed_range"))
 				FiberPool::Push([] {
 					WritePackedStatRange(start, end, value);
 				});
@@ -585,9 +585,9 @@ namespace YimMenu::Submenus
 
 		from_clipboard->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("原生函数尚未缓存");
 
-			if (ImGui::Button("Load from Clipboard"))
+			if (ImGui::Button("从剪贴板加载"))
 			{
 				auto clip_text = std::string(ImGui::GetClipboardText());
 				FiberPool::Push([clip_text] {
@@ -597,14 +597,14 @@ namespace YimMenu::Submenus
 
 						if (components.size() != 2)
 						{
-							LOGF(WARNING, "Load From Clipboard: line \"{}\" is malformed", std::string_view{line.begin(), line.end()});
+							LOGF(WARNING, "从剪贴板加载：第 \"{}\" 行格式错误", std::string_view{line.begin(), line.end()});
 							continue;
 						}
 
 						auto info = GetStatInfo(TrimString(components[0]));
 						if (!info.IsValid())
 						{
-							LOGF(WARNING, "Load From Clipboard: cannot find stat {}", components[0]);
+							LOGF(WARNING, "从剪贴板加载：找不到属性 {}", components[0]);
 							continue;
 						}
 

@@ -7,8 +7,8 @@
 
 namespace YimMenu::Features
 {
-	BoolCommand _OverlayEnabled("overlay", "Overlay Enabled", "Show an info overlay at the top left corner of the screen");
-	BoolCommand _OverlayShowFPS("overlayfps", "Overlay Show FPS", "Show frame rate in the info overlay");
+	BoolCommand _OverlayEnabled("overlay", "启用 Overlay", "在屏幕左上角显示信息叠加层");
+	BoolCommand _OverlayShowFPS("overlayfps", "Overlay 显示 FPS", "在信息叠加层中显示帧率");
 }
 
 namespace YimMenu
@@ -26,7 +26,7 @@ namespace YimMenu
 		ImGui::Begin("##overlay", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoInputs);
 
 		if (Features::_OverlayShowFPS.GetState())
-			ImGui::Text("FPS: %d", (int)(ImGui::GetIO().Framerate));
+			ImGui::Text("FPS：%d", (int)(ImGui::GetIO().Framerate));
 
 		ImGui::PopFont();
 		ImGui::PopStyleColor();

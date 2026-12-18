@@ -4,12 +4,12 @@ namespace YimMenu::Submenus
 {
 	std::shared_ptr<TabItem> RenderKortzCenterHeistMenu()
 	{
-		auto tab = std::make_shared<TabItem>("Kortz Center Heist");
+		auto tab = std::make_shared<TabItem>("Kortz Center 抢劫任务");
 
-		auto target = std::make_shared<Group>("Primary Target", 1);
-		auto setups = std::make_shared<Group>("Heist Setups", 5);
+		auto target = std::make_shared<Group>("主要目标", 1);
+		auto setups = std::make_shared<Group>("任务准备", 5);
 		auto action = std::make_shared<Group>("", 1);
-		auto inHeist = std::make_shared<Group>("Misc", 3);
+		auto inHeist = std::make_shared<Group>("其他", 3);
 
 		target->AddItem(std::make_shared<ListCommandItem>("kortzcenterheistprimarytarget"_J));
 

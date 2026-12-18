@@ -23,5 +23,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static InfiniteCombatRoll _InfiniteCombatRoll{"infinitecombatroll", "Infinite Combat Roll", "Allows you to roll infinitely"};
+	static InfiniteCombatRoll _InfiniteCombatRoll{"infinitecombatroll", "无限翻滚", "允许你无限翻滚"};
 };

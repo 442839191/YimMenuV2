@@ -17,5 +17,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static GiveMaxAmmo _GiveMaxAmmo{"givemaxammo", "Give Max Ammo", "Refills your ammo to max."};
+	static GiveMaxAmmo _GiveMaxAmmo{"givemaxammo", "补满弹药", "将弹药补满。"};
 }

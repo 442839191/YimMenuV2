@@ -28,5 +28,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static SendGooch _SendGooch{"sendgooch", "Send Gooch", "Sends the Gooch to the specified player."};
+	static SendGooch _SendGooch{"sendgooch", "送去 Gooch", "向指定玩家送去 Gooch。"};
 }

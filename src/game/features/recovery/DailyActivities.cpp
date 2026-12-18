@@ -31,23 +31,23 @@
 
 namespace YimMenu::Features
 {
-	static ListCommand hiddenCacheIndex = {"hiddencacheindex", "Hidden Cache", "Selected Hidden Cache", {{0, "Hidden Cache 1"}, {1, "Hidden Cache 2"}, {2, "Hidden Cache 3"}, {3, "Hidden Cache 4"}, {4, "Hidden Cache 5"}, {5, "Hidden Cache 6"}, {6, "Hidden Cache 7"}, {7, "Hidden Cache 8"}, {8, "Hidden Cache 9"}, {9, "Hidden Cache 10"}}};
+	static ListCommand hiddenCacheIndex = {"hiddencacheindex", "隐藏藏匿物", "选中的隐藏藏匿物", {{0, "隐藏藏匿物 1"}, {1, "隐藏藏匿物 2"}, {2, "隐藏藏匿物 3"}, {3, "隐藏藏匿物 4"}, {4, "隐藏藏匿物 5"}, {5, "隐藏藏匿物 6"}, {6, "隐藏藏匿物 7"}, {7, "隐藏藏匿物 8"}, {8, "隐藏藏匿物 9"}, {9, "隐藏藏匿物 10"}}};
 
-	static ListCommand treasureChestIndex = {"treasurechestindex", "Treasure Chest", "Selected Treasure Chest", {{0, "Treasure Chest 1"}, {1, "Treasure Chest 2"}}};
+	static ListCommand treasureChestIndex = {"treasurechestindex", "宝箱", "选中的宝箱", {{0, "宝箱 1"}, {1, "宝箱 2"}}};
 
-	static ListCommand buriedStashIndex = {"buriedstashindex", "Buried Stash", "Selected Buried Stash", {{0, "Buried Stash 1"}, {1, "Buried Stash 2"}}};
+	static ListCommand buriedStashIndex = {"buriedstashindex", "埋藏物", "选中的埋藏物", {{0, "埋藏物 1"}, {1, "埋藏物 2"}}};
 
-	static ListCommand skydiveIndex = {"skydiveindex", "Skydive", "Selected Skydive", {{0, "Skydive 1"}, {1, "Skydive 2"}, {2, "Skydive 3"}, {3, "Skydive 4"}, {4, "Skydive 5"}, {5, "Skydive 6"}, {6, "Skydive 7"}, {7, "Skydive 8"}, {8, "Skydive 9"}, {9, "Skydive 10"}}};
+	static ListCommand skydiveIndex = {"skydiveindex", "跳伞", "选中的跳伞", {{0, "跳伞 1"}, {1, "跳伞 2"}, {2, "跳伞 3"}, {3, "跳伞 4"}, {4, "跳伞 5"}, {5, "跳伞 6"}, {6, "跳伞 7"}, {7, "跳伞 8"}, {8, "跳伞 9"}, {9, "跳伞 10"}}};
 
-	static ListCommand timeTrialIndex = {"timetrialindex", "Time Trial", "Selected Time Trial", {{0, "Standard Time Trial"}, {1, "RC Bandito Time Trial"}, {2, "Junk Energy Bike Time Trial"}}};
+	static ListCommand timeTrialIndex = {"timetrialindex", "时间挑战赛", "选中的时间挑战赛", {{0, "标准时间挑战赛"}, {1, "RC Bandito 时间挑战赛"}, {2, "Junk Energy 摩托时间挑战赛"}}};
 
-	static ListCommand streetDealerIndex = {"streetdealerindex", "Street Dealer", "Selected Street Dealer", {{0, "Street Dealer 1"}, {1, "Street Dealer 2"}, {2, "Street Dealer 3"}}};
+	static ListCommand streetDealerIndex = {"streetdealerindex", "Street Dealer", "选中的 Street Dealer", {{0, "Street Dealer 1"}, {1, "Street Dealer 2"}, {2, "Street Dealer 3"}}};
 
-	static ListCommand lsTagIndex = {"lstagindex", "LS Tag", "Selected LS Tag", {{0, "LS Tag 1"}, {1, "LS Tag 2"}, {2, "LS Tag 3"}, {3, "LS Tag 4"}, {4, "LS Tag 5"}}};
+	static ListCommand lsTagIndex = {"lstagindex", "LS 标签", "选中的 LS 标签", {{0, "LS 标签 1"}, {1, "LS 标签 2"}, {2, "LS 标签 3"}, {3, "LS 标签 4"}, {4, "LS 标签 5"}}};
 
-	static ListCommand animalIndex = {"animalindex", "Animal", "Selected Animal", {{0, "Animal 1"}, {1, "Animal 2"}, {2, "Animal 3"}}};
+	static ListCommand animalIndex = {"animalindex", "动物", "选中的动物", {{0, "动物 1"}, {1, "动物 2"}, {2, "动物 3"}}};
 
-	static ListCommand productIndex = {"productindex", "Product", "Selected Product", {{0, "Product 1"}, {1, "Product 2"}, {2, "Product 3"}, {3, "Product 4"}, {4, "Product 5"}, {5, "Product 6"}, {6, "Product 7"}, {7, "Product 8"}, {8, "Product 9"}, {9, "Product 10"}}};
+	static ListCommand productIndex = {"productindex", "产品", "选中的产品", {{0, "产品 1"}, {1, "产品 2"}, {2, "产品 3"}, {3, "产品 4"}, {4, "产品 5"}, {5, "产品 6"}, {6, "产品 7"}, {7, "产品 8"}, {8, "产品 9"}, {9, "产品 10"}}};
 
 	static constexpr auto wildlifePhotographyAnimalHashes = std::to_array({"A_C_Boar"_J, "A_C_Cat_01"_J, "A_C_Cow"_J, "A_C_Coyote"_J, "A_C_Deer"_J, "A_C_Husky"_J, "A_C_MtLion"_J, "A_C_Pig"_J, "A_C_Poodle"_J, "A_C_Pug"_J, "A_C_Rabbit_01"_J, "A_C_Retriever"_J, "A_C_Rottweiler"_J, "A_C_shepherd"_J, "A_C_Westy"_J, "A_C_Chickenhawk"_J, "A_C_Cormorant"_J, "A_C_Crow"_J, "A_C_Hen"_J, "A_C_Seagull"_J});
 
@@ -248,7 +248,7 @@ namespace YimMenu::Features
 				return;
 
 			SetAllDailyActivitiesCompleted(true);
-			Notifications::Show("Daily Activities", "Completed all activities, switch session to apply the changes.");
+			Notifications::Show("每日活动", "已完成所有活动，请切换战局以应用更改。");
 		}
 	};
 
@@ -262,7 +262,7 @@ namespace YimMenu::Features
 				return;
 
 			SetAllDailyActivitiesCompleted(false);
-			Notifications::Show("Daily Activities", "Reset all activities, switch session to apply the changes.");
+			Notifications::Show("每日活动", "已重置所有活动，请切换战局以应用更改。");
 		}
 	};
 
@@ -300,7 +300,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Hidden Caches", "This Hidden Cache has already been collected.", NotificationType::Error);
+				Notifications::Show("隐藏藏匿物", "此隐藏藏匿物已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -320,7 +320,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Hidden Caches", "This Hidden Cache has already been collected.", NotificationType::Error);
+				Notifications::Show("隐藏藏匿物", "此隐藏藏匿物已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -340,7 +340,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Treasure Chests", "This Treasure Chest has already been collected.", NotificationType::Error);
+				Notifications::Show("宝箱", "此宝箱已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -360,7 +360,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Treasure Chests", "This Treasure Chest has already been collected.", NotificationType::Error);
+				Notifications::Show("宝箱", "此宝箱已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -404,7 +404,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Shipwreck", "Shipwreck has already been collected.", NotificationType::Error);
+				Notifications::Show("沉船", "沉船已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -424,7 +424,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Shipwreck", "Shipwreck has already been collected.", NotificationType::Error);
+				Notifications::Show("沉船", "沉船已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -444,7 +444,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Buried Stashes", "This Buried Stash has already been collected.", NotificationType::Error);
+				Notifications::Show("埋藏物", "此埋藏物已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -464,7 +464,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Buried Stashes", "This Buried Stash has already been collected.", NotificationType::Error);
+				Notifications::Show("埋藏物", "此埋藏物已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -567,7 +567,7 @@ namespace YimMenu::Features
 
 			if (stat.empty() || Stats::GetInt(stat) != -1)
 			{
-				Notifications::Show("Time Trials", "This Time Trial has already been beaten.", NotificationType::Error);
+				Notifications::Show("时间挑战赛", "此时间挑战赛已被完成。", NotificationType::Error);
 				return;
 			}
 
@@ -589,7 +589,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Time Trials", "Please enable the blip from the Interaction Menu.", NotificationType::Error);
+				Notifications::Show("时间挑战赛", "请在互动菜单中启用该标记。", NotificationType::Error);
 			}
 		}
 	};
@@ -613,7 +613,7 @@ namespace YimMenu::Features
 
 			if (stat.empty() || Stats::GetInt(stat) != -1)
 			{
-				Notifications::Show("Time Trials", "This Time Trial has already been beaten.", NotificationType::Error);
+				Notifications::Show("时间挑战赛", "此时间挑战赛已被完成。", NotificationType::Error);
 				return;
 			}
 
@@ -678,7 +678,7 @@ namespace YimMenu::Features
 
 			if (GPBD_Flow::Get()->Entries[Self::GetPlayer().GetId()].TunerCBVDeliveredFlags.Value == 1023)
 			{
-				Notifications::Show("Exotic Exports", "You have already delivered all the vehicles.", NotificationType::Error);
+				Notifications::Show("奇特出口", "你已经交付了所有载具。", NotificationType::Error);
 				return;
 			}
 
@@ -701,13 +701,13 @@ namespace YimMenu::Features
 
 			if (GPBD_Flow::Get()->Entries[Self::GetPlayer().GetId()].TunerCBVDeliveredFlags.Value == 1023)
 			{
-				Notifications::Show("Exotic Exports", "You have already delivered all the vehicles.", NotificationType::Error);
+				Notifications::Show("奇特出口", "你已经交付了所有载具。", NotificationType::Error);
 				return;
 			}
 
 			/*if (!FreemodeDelivery::Get()->DeliveryCooldown1.HasTimePassed(30000))
 			{
-				Notifications::Show("Exotic Exports", "You have just delivered a vehicle, wait a moment.", NotificationType::Error);
+				Notifications::Show("奇特出口", "你刚刚交付了一辆载具，请稍等片刻。", NotificationType::Error);
 				return;
 			}*/
 
@@ -733,7 +733,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("G's Cache", "G's Cache has already been collected.", NotificationType::Error);
+				Notifications::Show("G 的藏匿物", "G 的藏匿物已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -753,7 +753,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("G's Cache", "G's Cache has already been collected.", NotificationType::Error);
+				Notifications::Show("G 的藏匿物", "G 的藏匿物已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -778,7 +778,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Stash House", "Stash House has already been raided.", NotificationType::Error);
+				Notifications::Show("藏匿屋", "藏匿屋已被突袭。", NotificationType::Error);
 			}
 		}
 	};
@@ -848,7 +848,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("LS Tags", "This LS Tag has already been sprayed.", NotificationType::Error);
+				Notifications::Show("LS 标签", "此 LS 标签已被喷涂。", NotificationType::Error);
 			}
 		}
 	};
@@ -868,7 +868,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("LS Tags", "This LS Tag has already been sprayed.", NotificationType::Error);
+				Notifications::Show("LS 标签", "此 LS 标签已被喷涂。", NotificationType::Error);
 			}
 		}
 	};
@@ -884,7 +884,7 @@ namespace YimMenu::Features
 
 			if (Stats::GetInt("MPX_BAIL_OFFICE_OWNED") == 0)
 			{
-				Notifications::Show("Madrazo Hits", "You must own a Bail Office.", NotificationType::Error);
+				Notifications::Show("Madrazo 悬赏", "你必须拥有保释事务所。", NotificationType::Error);
 				return;
 			}
 
@@ -899,7 +899,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Madrazo Hits", "Madrazo Hit has already been completed.", NotificationType::Error);
+				Notifications::Show("Madrazo 悬赏", "Madrazo 悬赏已完成。", NotificationType::Error);
 			}
 		}
 	};
@@ -942,7 +942,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Shoot Animals Photography", "This animal has already been photographed.", NotificationType::Error);
+				Notifications::Show("动物摄影", "此动物已被拍摄。", NotificationType::Error);
 			}
 		}
 	};
@@ -968,7 +968,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Shoot Animals Photography", "This animal has already been photographed.", NotificationType::Error);
+				Notifications::Show("动物摄影", "此动物已被拍摄。", NotificationType::Error);
 			}
 		}
 	};
@@ -984,7 +984,7 @@ namespace YimMenu::Features
 
 			if (Stats::GetInt("MPX_SB_WEED_SHOP_OWNED") == 0)
 			{
-				Notifications::Show("Smoke on the Water", "You must own a Smoke on the Water property.", NotificationType::Error);
+				Notifications::Show("Smoke on the Water", "你必须拥有 Smoke on the Water 产业。", NotificationType::Error);
 				return;
 			}
 
@@ -994,7 +994,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Smoke on the Water", "This product has already been collected.", NotificationType::Error);
+				Notifications::Show("Smoke on the Water", "此产品已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -1010,7 +1010,7 @@ namespace YimMenu::Features
 
 			if (Stats::GetInt("MPX_SB_WEED_SHOP_OWNED") == 0)
 			{
-				Notifications::Show("Smoke on the Water", "You must own a Smoke on the Water property.", NotificationType::Error);
+				Notifications::Show("Smoke on the Water", "你必须拥有 Smoke on the Water 产业。", NotificationType::Error);
 				return;
 			}
 
@@ -1020,7 +1020,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Smoke on the Water", "This product has already been collected.", NotificationType::Error);
+				Notifications::Show("Smoke on the Water", "此产品已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -1040,7 +1040,7 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Golden Clover", "Golden Clover has already been collected.", NotificationType::Error);
+				Notifications::Show("金三叶草", "金三叶草已被收集。", NotificationType::Error);
 			}
 		}
 	};
@@ -1060,60 +1060,60 @@ namespace YimMenu::Features
 			}
 			else
 			{
-				Notifications::Show("Golden Clover", "Golden Clover has already been collected.", NotificationType::Error);
+				Notifications::Show("金三叶草", "金三叶草已被收集。", NotificationType::Error);
 			}
 		}
 	};
 
-	static SetAllActivitiesCompleted _SetAllActivitiesCompleted{"setallactivitiescompleted", "Set All Activities Completed", "Switch session to apply the changes."};
-	static ResetAllActivities _ResetAllActivities{"resetallactivities", "Reset All Activities", "Switch session to apply the changes."};
+	static SetAllActivitiesCompleted _SetAllActivitiesCompleted{"setallactivitiescompleted", "将所有活动设为已完成", "切换战局以应用更改。"};
+	static ResetAllActivities _ResetAllActivities{"resetallactivities", "重置所有活动", "切换战局以应用更改。"};
 
-	static CompleteAllChallenges _CompleteAllChallenges{"completeallchallenges", "Complete All Challenges", "Completes all the Daily Objectives and the Weekly Challenge."};
+	static CompleteAllChallenges _CompleteAllChallenges{"completeallchallenges", "完成所有挑战", "完成所有每日目标和每周挑战。"};
 
-	static TeleportToHiddenCache _TeleportToHiddenCache{"tptohiddencache", "Teleport to Hidden Cache", "Teleports to the selected Hidden Cache."};
-	static CollectHiddenCache _CollectHiddenCache{"collecthiddencache", "Collect Hidden Cache", "Collects the selected Hidden Cache."};
+	static TeleportToHiddenCache _TeleportToHiddenCache{"tptohiddencache", "传送到隐藏藏匿物", "传送到选中的隐藏藏匿物。"};
+	static CollectHiddenCache _CollectHiddenCache{"collecthiddencache", "收集隐藏藏匿物", "收集选中的隐藏藏匿物。"};
 
-	static TeleportToTreasureChest _TeleportToTreasureChest{"tptotreasurechest", "Teleport to Treasure Chest", "Teleports to the selected Treasure Chest."};
-	static CollectTreasureChest _CollectTreasureChest{"collecttreasurechest", "Collect Treasure Chest", "Collects the selected Treasure Chest."};
-	static EnableTreasureChestInLS _EnableTreasureChestInLS{"enabletreasurechestinls", "Enable Treasure Chests in LS", "Enables Treasure Chests in Los Santos, so you don't have to go to Cayo Perico."};
+	static TeleportToTreasureChest _TeleportToTreasureChest{"tptotreasurechest", "传送到宝箱", "传送到选中的宝箱。"};
+	static CollectTreasureChest _CollectTreasureChest{"collecttreasurechest", "收集宝箱", "收集选中的宝箱。"};
+	static EnableTreasureChestInLS _EnableTreasureChestInLS{"enabletreasurechestinls", "在 Los Santos 启用宝箱", "在 Los Santos 启用宝箱，无需前往 Cayo Perico。"};
 
-	static TeleportToShipwrecked _TeleportToShipwrecked{"tptoshipwrecked", "Teleport to Shipwreck", "Teleports to Shipwreck."};
-	static CollectShipwrecked _CollectShipwrecked{"collectshipwrecked", "Collect Shipwreck", "Collects Shipwreck."};
+	static TeleportToShipwrecked _TeleportToShipwrecked{"tptoshipwrecked", "传送到沉船", "传送到沉船。"};
+	static CollectShipwrecked _CollectShipwrecked{"collectshipwrecked", "收集沉船", "收集沉船。"};
 
-	static TeleportToBuriedStash _TeleportToBuriedStash{"tptoburiedstash", "Teleport to Buried Stash", "Teleports to the selected Buried Stash."};
-	static CollectBuriedStash _CollectBuriedStash{"collectburiedstash", "Collect Buried Stash", "Collects the selected Buried Stash."};
-	static EnableBuriedStashInLS _EnableBuriedStashInLS{"enableburiedstashinls", "Enable Buried Stashes in LS", "Enables Buried Stashes in Los Santos, so you don't have to go to Cayo Perico."};
+	static TeleportToBuriedStash _TeleportToBuriedStash{"tptoburiedstash", "传送到埋藏物", "传送到选中的埋藏物。"};
+	static CollectBuriedStash _CollectBuriedStash{"collectburiedstash", "收集埋藏物", "收集选中的埋藏物。"};
+	static EnableBuriedStashInLS _EnableBuriedStashInLS{"enableburiedstashinls", "在 Los Santos 启用埋藏物", "在 Los Santos 启用埋藏物，无需前往 Cayo Perico。"};
 
-	static TeleportToSkydive _TeleportToSkydive{"tptoskydive", "Teleport to Skydive", "Teleports to the selected Skydive."};
-	static CompleteSkydive _CompleteSkydive{"completeskydive", "Complete Skydive", "Completes the selected Skydive."};
+	static TeleportToSkydive _TeleportToSkydive{"tptoskydive", "传送到跳伞点", "传送到选中的跳伞点。"};
+	static CompleteSkydive _CompleteSkydive{"completeskydive", "完成跳伞", "完成选中的跳伞。"};
 
-	static TeleportToTimeTrial _TeleportToTimeTrial{"tptotimetrial", "Teleport to Time Trial", "Teleports to the selected Time Trial."};
-	static BeatTimeTrial _BeatTimeTrial{"beattimetrial", "Beat Time Trial", "Completes the selected Time Trial."};
+	static TeleportToTimeTrial _TeleportToTimeTrial{"tptotimetrial", "传送到时间挑战赛", "传送到选中的时间挑战赛。"};
+	static BeatTimeTrial _BeatTimeTrial{"beattimetrial", "完成时间挑战赛", "完成选中的时间挑战赛。"};
 
-	static TeleportToExoticExportsVehicle _TeleportToExoticExportsVehicle{"tptoexoticexportsvehicle", "Teleport to Exotic Exports Vehicle", "Teleports to the next Exotic Exports vehicle."};
-	static DeliverNextExoticExportsVehicle _DeliverNextExoticExportsVehicle{"delivernextexoticexportsvehicle", "Deliver Next Exotic Exports Vehicle", "Directly delivers the next Exotic Exports vehicle."};
+	static TeleportToExoticExportsVehicle _TeleportToExoticExportsVehicle{"tptoexoticexportsvehicle", "传送到奇特出口载具", "传送到下一辆奇特出口载具。"};
+	static DeliverNextExoticExportsVehicle _DeliverNextExoticExportsVehicle{"delivernextexoticexportsvehicle", "交付下一辆奇特出口载具", "直接交付下一辆奇特出口载具。"};
 
-	static TeleportToDeadDrop _TeleportToDeadDrop{"tptodeaddrop", "Teleport to G's Cache", "Teleports to G's Cache."};
-	static CollectDeadDrop _CollectDeadDrop{"collectdeaddrop", "Collect G's Cache", "Collects G's Cache."};
+	static TeleportToDeadDrop _TeleportToDeadDrop{"tptodeaddrop", "传送到 G 的藏匿物", "传送到 G 的藏匿物。"};
+	static CollectDeadDrop _CollectDeadDrop{"collectdeaddrop", "收集 G 的藏匿物", "收集 G 的藏匿物。"};
 
-	static TeleportToStashHouse _TeleportToStashHouse{"tptostashhouse", "Teleport to Stash House", "Teleports to Stash House."};
-	static EnterStashHouseSafeCode _EnterStashHouseSafeCode{"enterstashhousesafecode", "Enter Stash House Safe Code", "Enters the Stash House safe code."};
+	static TeleportToStashHouse _TeleportToStashHouse{"tptostashhouse", "传送到藏匿屋", "传送到藏匿屋。"};
+	static EnterStashHouseSafeCode _EnterStashHouseSafeCode{"enterstashhousesafecode", "输入藏匿屋保险箱密码", "输入藏匿屋的保险箱密码。"};
 
-	static TeleportToStreetDealer _TeleportToStreetDealer{"tptostreetdealer", "Teleport to Dealer", "Teleports to the selected Street Dealer."};
-	static _OpenStreetDealerMenu __OpenStreetDealerMenu{"openstreetdealermenu", "Open Street Dealer Menu", "Allows you to access the selected Street Dealer remotely."};
+	static TeleportToStreetDealer _TeleportToStreetDealer{"tptostreetdealer", "传送到 Street Dealer", "传送到选中的 Street Dealer。"};
+	static _OpenStreetDealerMenu __OpenStreetDealerMenu{"openstreetdealermenu", "打开 Street Dealer 菜单", "允许你远程访问选中的 Street Dealer。"};
 
-	static TeleportToLSTag _TeleportToLSTag{"tptolstag", "Teleport to LS Tag", "Teleports to the selected LS Tag."};
-	static SprayLSTag _SprayLSTag{"spraylstag", "Spray LS Tag", "Sprays the selected LS Tag."};
+	static TeleportToLSTag _TeleportToLSTag{"tptolstag", "传送到 LS 标签", "传送到选中的 LS 标签。"};
+	static SprayLSTag _SprayLSTag{"spraylstag", "喷涂 LS 标签", "喷涂选中的 LS 标签。"};
 
-	static TeleportToMadrazoHit _TeleportToMadrazoHit{"tptomadrazohit", "Teleport to Madrazo Hit", "Teleports to Madrazo Hit."};
-	static TeleportToMadrazoHitTarget _TeleportToMadrazoHitTarget{"tptomadrazohittarget", "Teleport to Madrazo Hit Target", "Teleports to Madrazo Hit Target."};
+	static TeleportToMadrazoHit _TeleportToMadrazoHit{"tptomadrazohit", "传送到 Madrazo 悬赏", "传送到 Madrazo 悬赏。"};
+	static TeleportToMadrazoHitTarget _TeleportToMadrazoHitTarget{"tptomadrazohittarget", "传送到 Madrazo 悬赏目标", "传送到 Madrazo 悬赏目标。"};
 
-	static SpawnAnimal _SpawnAnimal{"spawnanimal", "Spawn Animal", "Spawns the selected animal."};
-	static PhotographAnimal _PhotographAnimal{"photographanimal", "Photograph Animal", "Photographs the selected animal."};
+	static SpawnAnimal _SpawnAnimal{"spawnanimal", "生成动物", "生成选中的动物。"};
+	static PhotographAnimal _PhotographAnimal{"photographanimal", "拍摄动物", "拍摄选中的动物。"};
 
-	static TeleportToProduct _TeleportToProduct{"tptoproduct", "Teleport to Product", "Teleports to the selected product."};
-	static CollectProduct _CollectProduct{"collectproduct", "Collect Product", "Collects the selected product."};
+	static TeleportToProduct _TeleportToProduct{"tptoproduct", "传送到产品", "传送到选中的产品。"};
+	static CollectProduct _CollectProduct{"collectproduct", "收集产品", "收集选中的产品。"};
 
-	static TeleportToGoldenClover _TeleportToGoldenClover{"tptogoldenclover", "Teleport to Golden Clover", "Teleports to the Golden Clover."};
-	static CollectGoldenClover _CollectGoldenClover{"collectgoldenclover", "Collect Golden Clover", "Collects the Golden Clover."};
+	static TeleportToGoldenClover _TeleportToGoldenClover{"tptogoldenclover", "传送到金三叶草", "传送到金三叶草。"};
+	static CollectGoldenClover _CollectGoldenClover{"collectgoldenclover", "收集金三叶草", "收集金三叶草。"};
 }

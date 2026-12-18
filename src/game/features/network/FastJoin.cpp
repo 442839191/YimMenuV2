@@ -23,7 +23,7 @@ namespace YimMenu::Features
 		}
 	};
 
-	static FastJoin _FastJoin{"fastjoin", "Fast Join", "Attempts to improve join speed by loading host broadcast variables asynchronously. This may cause certain jobs to break, use with caution"};
+	static FastJoin _FastJoin{"fastjoin", "快速加入", "通过异步加载主机广播变量来尝试提高加入速度。这可能导致某些差事出错，请谨慎使用"};
 
 	static void BroadcastHook(rage::scrNativeCallContext* ctx)
 	{

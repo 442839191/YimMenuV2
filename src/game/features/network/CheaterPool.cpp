@@ -31,7 +31,7 @@ namespace YimMenu::Features
 		}
 	};
 
-	static CheaterPool _CheaterPool{"cheaterpool", "Join YimMenu-only Sessions", "Matchmaking will put you into sessions with other YimMenu users."};
+	static CheaterPool _CheaterPool{"cheaterpool", "仅加入 YimMenu 战局", "匹配系统会将你安排到其他 YimMenu 用户的战局中。"};
 }
 
 namespace YimMenu::Hooks

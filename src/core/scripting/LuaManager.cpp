@@ -89,7 +89,7 @@ namespace YimMenu
 						}
 						catch (const std::filesystem::filesystem_error& error)
 						{
-							Notifications::Show("Lua Scripts", error.what(), NotificationType::Error);
+							Notifications::Show("Lua 脚本", error.what(), NotificationType::Error);
 							continue;
 						}
 					}
@@ -119,7 +119,7 @@ namespace YimMenu
 					}
 					catch (const std::filesystem::filesystem_error& error)
 					{
-						Notifications::Show("Lua Scripts", error.what(), NotificationType::Error);
+						Notifications::Show("Lua 脚本", error.what(), NotificationType::Error);
 					}
 					return true;
 				});
@@ -133,7 +133,7 @@ namespace YimMenu
 
 					if (script->IsMalfunctioning())
 					{
-						Notifications::Show("Lua Scripting", std::format("Script {} has been unloaded due to a malfunction. Check the console for more details", script->GetName()), NotificationType::Warning);
+						Notifications::Show("Lua 脚本", std::format("脚本 {} 因故障已被卸载，详情请查看控制台", script->GetName()), NotificationType::Warning);
 						unload = true;
 					}
 					else if (script->GetLoadState() == LuaScript::LoadState::WANT_UNLOAD)

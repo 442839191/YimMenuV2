@@ -9,8 +9,8 @@ namespace YimMenu::Submenus
 {
 	std::shared_ptr<Category> BuildHeistModifierMenu()
 	{
-		auto menu        = std::make_shared<Category>("Heists");
-		auto heistTabBar = std::make_shared<TabBarItem>("Heist Modifier");
+		auto menu        = std::make_shared<Category>("抢劫任务");
+		auto heistTabBar = std::make_shared<TabBarItem>("抢劫任务修改器");
 
 		heistTabBar->AddItem(RenderApartmentHeistMenu());
 		heistTabBar->AddItem(RenderDiamondCasinoHeistMenu());

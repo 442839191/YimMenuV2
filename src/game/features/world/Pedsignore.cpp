@@ -23,6 +23,6 @@ namespace YimMenu::Features
 		}
 	};
 
-	static PedIgnore _PedIgnore{"pedsignore", "Peds Ignore", "Nearby peds will ignore you and become oblivious to your actions."};
+	static PedIgnore _PedIgnore{"pedsignore", "行人忽略", "附近的行人会忽略你，对你的行为视而不见。"};
 
 }

@@ -926,19 +926,19 @@ namespace YimMenu
 				}
 				else
 				{
-					LOGF(WARNING, "FSL detected but required exports were missing.");
+					LOGF(WARNING, "检测到 FSL，但缺少所需的导出函数。");
 				}
 			}
 		}
 		else
 		{
 #if !RESTORE_DESTROYED_FUNCTIONS
-			LOGF(FATAL, "YimMenu requires FSL to be loaded. Please get it from UnknownCheats.me");
+			LOGF(FATAL, "YimMenu 需要加载 FSL，请从 UnknownCheats.me 获取");
 #endif
 		}
 
 		if (m_BattlEyeRunning)
-			LOGF(WARNING, "If you are not running an actual BattlEye bypass, exit the game immediately and ensure that BE is properly disabled");
+			LOGF(WARNING, "如果你没有运行真正的 BattlEye 绕过，请立即退出游戏并确保 BE 已被正确禁用");
 
 		if (!m_FSLProvidesBEBypass && !m_BattlEyeRunning)
 		{
@@ -954,7 +954,7 @@ namespace YimMenu
 			}
 			else
 			{
-				LOGF(FATAL, "Standalone bypass is outdated, game may crash");
+				LOGF(FATAL, "独立绕过已过时，游戏可能会崩溃");
 			}
 #endif
 		}

@@ -17,5 +17,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static GivePlayerAllWeapon _GivePlayerAllWeapon{"giveweapons", "Give Weapons", "Gives all weapons to the player"};
+	static GivePlayerAllWeapon _GivePlayerAllWeapon{"giveweapons", "给予武器", "给予该玩家所有武器"};
 }

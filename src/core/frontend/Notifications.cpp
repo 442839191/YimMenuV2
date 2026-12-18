@@ -37,7 +37,7 @@ namespace YimMenu
 		if (context_function)
 		{
 			notification.m_ContextFunc = context_function;
-			notification.m_ContextFuncName = context_function_name.empty() ? "Context Function" : context_function_name;
+			notification.m_ContextFuncName = context_function_name.empty() ? "上下文函数" : context_function_name;
 		}
 
 		std::lock_guard<std::mutex> lock(m_mutex);

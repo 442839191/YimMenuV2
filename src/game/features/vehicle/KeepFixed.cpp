@@ -15,5 +15,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static KeepFixed _KeepFixed{"keepfixed", "Keep Vehicle Fixed", "Keeps your vehicle clean and fixed"};
+	static KeepFixed _KeepFixed{"keepfixed", "保持载具完好", "保持载具干净且完好"};
 }

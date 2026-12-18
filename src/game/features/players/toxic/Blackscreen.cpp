@@ -31,5 +31,5 @@ namespace YimMenu::Features
 		}
 	};
 
-	static Blackscreen _Blackscreen{"blackscreen", "Blackscreen", "Forces the player into an infinite loading screen that can only be fixed by restarting the game"};
+	static Blackscreen _Blackscreen{"blackscreen", "黑屏", "强制该玩家进入无限加载界面，只能通过重启游戏恢复"};
 }
