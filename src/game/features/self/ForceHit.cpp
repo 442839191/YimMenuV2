@@ -49,7 +49,7 @@ namespace
 		if (!GetPedPool())
 			return 0;
 
-		const auto camera_position = CAMERA::GET_GAMEPLAY_CAM_COORD();
+		const rage::fvector3 camera_position = CAMERA::GET_GAMEPLAY_CAM_COORD();
 		const auto forward = Math::RotationToDirection(CAMERA::GET_GAMEPLAY_CAM_ROT(0));
 		// larger cosine == smaller angle, so the limit doubles as the starting best and the winner is whoever is nearest the axis
 		float best_cosine = std::cos(Math::DegToRad(_ForceHitAimAngle.GetState()));
