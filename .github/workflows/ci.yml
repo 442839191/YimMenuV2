@@ -42,6 +42,31 @@ jobs:
             build/YimMenuV2-dev-*.dll
             build/YimMenuV2-dev-*.pdb
 
+  injector-compilation:
+    runs-on: windows-2022
+    name: Injector
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: amd64
+
+      - name: Build injector
+        run: |
+          mkdir injector-build
+          cl /nologo /utf-8 /MT /O2 /EHsc /std:c++20 /W3 /DUNICODE /D_UNICODE injector\main.cpp /Fo:injector-build\ /Fe:injector-build\YimMenuV2-Injector.exe user32.lib
+
+      - name: Check if injector got built
+        run: if (-Not (Test-Path -path "injector-build/YimMenuV2-Injector.exe")) {throw 1}
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YimMenuV2-Injector
+          path: injector-build/YimMenuV2-Injector.exe
+
   cross-compilation:
     runs-on: ubuntu-24.04
     name: Cross-compilation
