@@ -1,4 +1,5 @@
 build/
 .cache
 .vs
-out/injector-build/
+out/
+injector-build/
